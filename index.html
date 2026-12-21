@@ -210,7 +210,8 @@ nav .badge{position:absolute;top:1px;left:calc(50% + 4px);background:#D8402F;col
 // CORE-START
 const DAY=864e5;
 const mod=(a,n)=>((a%n)+n)%n;
-const dnOf=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/DAY);
+const dnOf=(y,m,d)=>{const t=new Date(0);t.setUTCFullYear(y,m-1,d);return Math.round(t.getTime()/DAY)};
+const validIso=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&+s.slice(0,4)>=1900&&+s.slice(0,4)<=2100;
 const ymd=dn=>{const t=new Date(dn*DAY);return[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]};
 const pad=n=>String(n).padStart(2,'0');
 const iso=dn=>{const[y,m,d]=ymd(dn);return y+'-'+pad(m)+'-'+pad(d)};
@@ -753,10 +754,10 @@ function evForm(ev,presetDn){
   <label>Judul</label><input id="f_title" value="${esc(e.title)}" placeholder="mis. Otonan Komang / Odalan Pura Dalem">
   <label>Nama orang / pura (opsional)</label><input id="f_sub" value="${esc(e.sub)}">
   <label>Pola ulang</label><select id="f_mode" onchange="evModeUI()">${Object.entries(MODE).map(([k,v])=>`<option value="${k}" ${r.mode===k?'selected':''}>${v}</option>`).join('')}</select>
-  <div id="f_paw"><label>Tanggal acuan (tanggal lahir / odalan terakhir)</label><input type="date" id="f_ref" value="${esc(e.birth||'')}" oninput="evPrev(1)">
+  <div id="f_paw"><label>Tanggal acuan (tanggal lahir / odalan terakhir)</label><input type="date" min="1900-01-01" max="2100-12-31" id="f_ref" value="${esc(e.birth||'')}" oninput="evPrev(1)">
    <div class="muted">atau pilih langsung wewaran:</div><div class="row"><select id="f_wuku" style="flex:1" onchange="evPrev(0)">${WUKU.map((w,i)=>`<option value="${i}" ${r.mode==='pawukon'&&Math.floor(r.d/7)===i?'selected':''}>${w}</option>`).join('')}</select><select id="f_sapta" style="flex:1" onchange="evPrev(0)">${SAPTA.map((w,i)=>`<option value="${i}" ${r.mode==='pawukon'&&r.d%7===i?'selected':''}>${w}</option>`).join('')}</select></div><div class="preview" id="f_prev"></div></div>
   <div id="f_sas"><div class="row"><select id="f_kind" style="flex:1"><option value="P" ${r.kind==='P'?'selected':''}>Purnama</option><option value="T" ${r.kind==='T'?'selected':''}>Tilem</option></select><select id="f_sasih" style="flex:1">${SASIH.map(s=>`<option ${r.sasih===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="muted">Jadwal sasih akurat untuk 2025–2028.</div></div>
-  <div id="f_dt"><label>Tanggal</label><input type="date" id="f_date" value="${r.mode==='once'?r.date:r.mode==='yearly'?(ymd(todayDn())[0]+'-'+pad(r.m)+'-'+pad(r.day)):(presetDn!=null?iso(presetDn):'')}"></div>
+  <div id="f_dt"><label>Tanggal</label><input type="date" min="1900-01-01" max="2100-12-31" id="f_date" value="${r.mode==='once'?r.date:r.mode==='yearly'?(ymd(todayDn())[0]+'-'+pad(r.m)+'-'+pad(r.day)):(presetDn!=null?iso(presetDn):'')}"></div>
   <label>Ingatkan H-berapa saja (pisahkan koma)</label><input id="f_rem" value="${esc((e.remind||[]).join(', '))}">
   <label>Template persiapan</label><select id="f_tpl"><option value="">(otomatis)</option>${Object.entries(TPL).map(([k,v])=>`<option value="${k}" ${e.tpl===k?'selected':''}>${v.n}</option>`).join('')}</select>
   <label>Catatan</label><textarea id="f_note" rows="2">${esc(e.note)}</textarea>
@@ -769,7 +770,7 @@ function evModeUI(){const m=document.getElementById('f_mode').value;
   document.getElementById('f_dt').style.display=(m==='yearly'||m==='once')?'':'none';}
 function evPrev(fromDate){
   let d;const ref=document.getElementById('f_ref').value;
-  if(fromDate&&ref){d=pawD(fromIso(ref));document.getElementById('f_wuku').value=Math.floor(d/7);document.getElementById('f_sapta').value=d%7}
+  if(fromDate&&validIso(ref)){d=pawD(fromIso(ref));document.getElementById('f_wuku').value=Math.floor(d/7);document.getElementById('f_sapta').value=d%7}
   else d=(+document.getElementById('f_wuku').value)*7+(+document.getElementById('f_sapta').value);
   const P=pawukon(EPOCH+d),t=todayDn(),nx=t+mod(d-pawD(t),210);
   document.getElementById('f_prev').innerHTML=`<b>${P.sapta} ${P.panca} ${P.wuku}</b> · berikutnya ${fmtD(nx)} (${relD(nx-t)})`;
@@ -832,8 +833,19 @@ function vHariBaik(){
 let WT={birth:''};
 function vWatak(){
   const evs=S.events.filter(e=>e.jenis==='otonan'&&e.birth);
+  return heroHtml({sm:1,title:'Oton & Watak',hi:'Weton Bali menurut hari lahir',meta:'Saptawara, pancawara, wuku, pancasuda, lintang, ingkel, dewa penguasa, otonan berikutnya',round:'back'})
+  +`<div class="card"><label style="margin-top:0">Tanggal lahir</label><input type="date" id="wt_b" min="1900-01-01" max="2100-12-31" value="${esc(WT.birth)}" oninput="wtInput(this.value)" onchange="wtInput(this.value)">
+  <div class="dim" id="wt_hint" style="margin-top:6px">Ketuk ikon kalender untuk memilih, atau ketik tanggal lengkap (tahun 1900–2100).</div>
+  ${evs.length?`<div class="dim" style="margin:10px 0 6px">Atau pilih dari otonan keluarga:</div><div class="chips wrapc" style="margin:0">${evs.map(e=>`<button class="chip ${WT.birth===e.birth?'on':''}" data-act="wtPick" data-b="${e.birth}">${esc(e.sub||e.title)}</button>`).join('')}</div>`:''}</div><div id="wt_res">${watakRes()}</div>`;
+}
+function wtInput(v){
+  const h=document.getElementById('wt_hint');
+  if(validIso(v)){WT.birth=v;document.getElementById('wt_res').innerHTML=watakRes();if(h)h.textContent='Ketuk ikon kalender untuk memilih, atau ketik tanggal lengkap (tahun 1900–2100).'}
+  else if(v&&h){h.textContent='Lengkapi tanggal — tahun harus antara 1900 dan 2100.'}
+}
+function watakRes(){
   let res='';
-  if(WT.birth){const b=fromIso(WT.birth),o=otonInfo(b),t=todayDn();
+  if(validIso(WT.birth)){const b=fromIso(WT.birth),o=otonInfo(b),t=todayDn();
     const nx=[];for(let x=t+mod(o.P.d-pawD(t),210),k=0;k<3;k++,x+=210)nx.push(x);
     res=`<div class="sec">Oton</div><div class="card"><div class="dhead"><div class="dbig" style="background:var(--cor)">${ymd(b)[2]}</div><div><div class="dname">Lahir ${fmtD(b)}</div><div class="dwuku">${o.P.sapta} ${o.P.panca} ${o.P.wuku}</div></div></div>
     <div class="chiprow"><span class="pill pt">Urip ${o.P.urip}</span><span class="pill pg">Pancasuda ${o.ps}</span><span class="pill pg">Ingkel ${o.ingkel}</span><span class="pill pg">Jejepan ${o.jejepan}</span><span class="pill pg">Triwara ${o.P.tri}</span><span class="pill pg">Lintang ${o.lt}</span></div>
@@ -845,9 +857,7 @@ function vWatak(){
     <div class="row" style="margin:4px 0"><span class="sp dim">Dewa penguasa pancawara ${o.P.panca}</span><b>${o.dewaP}</b></div>
     <div class="dim" style="margin-top:8px">Tenung penyakit dan caru penebusan menurut oton sengaja tidak ditampilkan — untuk pemayuh/bayuh oton, mohon petunjuk sulinggih atau balian.</div></div>
     <div class="card dim" style="font-size:13px">Gambaran watak bersifat tradisional, sebagai bahan refleksi — bukan penilaian pasti atas seseorang. Watak terbentuk juga oleh pendidikan, lingkungan, dan pilihan hidup.</div>`}
-  return heroHtml({sm:1,title:'Oton & Watak',hi:'Weton Bali menurut hari lahir',meta:'Saptawara, pancawara, wuku, pancasuda, lintang, ingkel, dewa penguasa, otonan berikutnya',round:'back'})
-  +`<div class="card"><label style="margin-top:0">Tanggal lahir</label><input type="date" id="wt_b" value="${esc(WT.birth)}" data-chg="wtBirth">
-  ${evs.length?`<div class="dim" style="margin:10px 0 6px">Atau pilih dari otonan keluarga:</div><div class="chips wrapc" style="margin:0">${evs.map(e=>`<button class="chip ${WT.birth===e.birth?'on':''}" data-act="wtPick" data-b="${e.birth}">${esc(e.sub||e.title)}</button>`).join('')}</div>`:''}</div>`+res;
+  return res;
 }
 
 /* ---------- Persiapan ---------- */
@@ -912,7 +922,7 @@ function txForm(tx,opt={}){
   const t=todayDn(),plans=S.plans.filter(p=>p.dn>=t-60||p.id===x.planId).sort((a,b)=>a.dn-b.dn);
   openModal(`<h2>${tx?'Ubah':'Catat'} transaksi</h2>
   <div class="seg"><button id="ty_out" class="${x.type==='out'?'on':''}" onclick="txType('out')">Pengeluaran</button><button id="ty_in" class="${x.type==='in'?'on':''}" onclick="txType('in')">Pemasukan</button></div><input type="hidden" id="x_type" value="${x.type}">
-  <label>Tanggal</label><input type="date" id="x_dt" value="${iso(x.dn)}">
+  <label>Tanggal</label><input type="date" min="1900-01-01" max="2100-12-31" id="x_dt" value="${iso(x.dn)}">
   <label>Jumlah (Rp)</label><input type="number" id="x_amt" min="0" step="500" value="${x.amt}" inputmode="numeric">
   <label>Kategori</label><select id="x_cat"></select>
   <label>Untuk rencana (opsional)</label><select id="x_plan"><option value="">—</option>${plans.map(p=>`<option value="${p.id}" ${p.id===x.planId?'selected':''}>${esc(p.title)} · ${fmtS(p.dn)}</option>`).join('')}</select>
@@ -1037,7 +1047,6 @@ document.addEventListener('change',e=>{
     <div class="preview">Hasil: ${r.data.events.length} acara · ${r.data.plans.length} rencana · ${r.data.tx.length} transaksi. Jika item sama diubah di dua HP, versi yang terakhir diubah yang dipakai.</div>
     <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" data-act="close">Batal</button><button class="btn p" data-act="doMerge">Gabungkan</button></div>`)});el.value='';return}
   if(!c)return;
-  if(c==='wtBirth'){WT.birth=el.value;render();return}
   if(c==='agRange'){V.agRange=+el.value;render()}
   if(c==='agRutin'){V.agRutin=el.checked;render()}
   if(c==='txMonth'&&el.value){V.txMonth=el.value;render()}
