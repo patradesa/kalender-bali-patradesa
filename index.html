@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalender Bali Patra Desa</title>
+<meta name="theme-color" content="#E66D50">
+<meta name="description" content="Kalender Bali Patra Desa — offline: rerainan, otonan, odalan, ala ayuning dewasa, persiapan upacara dan dana keluarga.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kalender Bali">
+<style>
+:root{--bg:#F3EEE6;--card:#fff;--ink:#231C15;--mut:#8C7F70;--line:#ECE4D8;
+--teal:#299D8F;--sage:#8AB07C;--yel:#E7C66B;--ora:#F3A361;--cor:#E66D50;
+--teal-l:#DCEFEB;--sage-l:#E7EFE2;--yel-l:#FAF0D4;--ora-l:#FDEADB;--cor-l:#FBE2DA;
+--sh:0 2px 10px rgba(70,45,20,.06);--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Inter","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+svg{display:block}
+/* HERO */
+.hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(150deg,#E66D50 0%,#EE8455 55%,#F3A361 100%);color:#fff;padding:15px 18px 16px;margin-bottom:14px;box-shadow:0 12px 26px rgba(230,109,80,.28);isolation:isolate}
+.hero::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.13);top:-120px;right:-90px;z-index:-1}
+.hero .blob{position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12);bottom:-95px;right:70px;z-index:-1}
+.hero .gate{position:absolute;right:-8px;bottom:-1px;width:180px;opacity:.24;z-index:-1}
+.hero .date{padding-right:44px;font-size:12.5px;font-weight:600;opacity:.95}
+.hero .hi{font-size:13px;opacity:.92;margin-top:5px}
+.hero h1{font-size:26px;line-height:1.05;margin:2px 0 5px;font-weight:800;letter-spacing:-.6px}
+.hero .meta{font-size:12.5px;opacity:.96;max-width:92%}
+.hero .meta b{font-weight:700}
+.hero .cta{margin-top:9px;background:#fff;color:var(--cor);border:0;border-radius:999px;padding:8px 16px 8px 12px;font:inherit;font-weight:700;font-size:14px;display:inline-flex;gap:8px;align-items:center;box-shadow:0 4px 12px rgba(120,40,20,.15);cursor:pointer}
+.hero .cta svg{width:17px;height:17px;stroke-width:2.4}
+.hero .round{z-index:3;position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;border:0;color:#fff;cursor:pointer}
+.hero .round svg{width:22px;height:22px}
+.hero.sm{padding:14px 18px 15px}
+.hero.sm h1{font-size:22px;margin-top:4px}
+.hero.sm .gate{width:150px}
+/* CHIPS & SECTION */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -16px 2px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:0;background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);box-shadow:var(--sh);cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.sec{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:20px 6px 9px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.card h3{font-size:14px;margin:14px 0 6px}
+.dim,.muted{color:var(--mut);font-size:13px}
+/* TILE */
+.tile{display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px 12px 12px 12px;margin-bottom:10px;box-shadow:var(--sh)}
+.card .tile{box-shadow:none;background:#FAF7F2;border-radius:18px;margin:8px 0}
+.ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:0 0 48px}
+.ic svg{width:23px;height:23px}
+.c3{background:var(--cor-l);color:var(--cor)}.c2{background:var(--yel-l);color:#B88B16}.c1{background:var(--sage-l);color:#5E8A4F}.cp{background:var(--teal-l);color:var(--teal)}
+.tile .bd{flex:1;min-width:0}
+.tile .tt{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tt.wrap{white-space:normal;font-weight:600;font-size:14.5px}
+.tile .mt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:4px}
+.tile .mt .pill{white-space:normal}
+.hot{color:var(--cor);font-weight:700}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p3{background:var(--cor-l);color:#C8503A}.p2{background:var(--yel-l);color:#8E6A0E}.p1{background:var(--sage-l);color:#4E7A40}.pp{background:var(--teal-l);color:#1F7A6F}.pt{background:var(--teal-l);color:#1F7A6F}.pg{background:#F2ECE3;color:var(--mut)}
+.circ{width:38px;height:38px;border-radius:50%;border:2px solid #DDD1C0;background:#fff;flex:0 0 38px;display:grid;place-items:center;color:var(--mut);cursor:pointer;padding:0}
+.circ svg{width:18px;height:18px;stroke-width:2.3}
+.circ:active{background:var(--teal);border-color:var(--teal);color:#fff}
+.prog{height:6px;background:#EFE7DA;border-radius:4px;overflow:hidden;margin:8px 0 2px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sage))}
+/* BUTTONS & FORMS */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.btn{border:0;background:#F2ECE3;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn svg{width:17px;height:17px}
+.btn.p{background:var(--cor);color:#fff;box-shadow:0 4px 10px rgba(230,109,80,.25)}
+.btn.g{background:var(--yel-l);color:#7A5A0C}
+.btn.t{background:var(--teal);color:#fff;text-decoration:none}
+.btn.s{padding:6px 12px;font-size:13px}
+.btn.d{background:var(--cor-l);color:#B9442F}
+input,select,textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin:12px 0 5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#F2ECE3;color:var(--mut)}
+.t3{background:var(--cor-l);color:#C8503A}.t2{background:var(--yel-l);color:#8E6A0E}.t1{background:var(--sage-l);color:#4E7A40}.tp{background:var(--teal-l);color:#1F7A6F}
+/* CALENDAR */
+.cal{padding:16px 12px 14px}
+.calhead{display:flex;align-items:center;gap:8px;margin:0 2px 12px}
+.calhead .ttl{flex:1;text-align:center;font-weight:800;font-size:17px}
+.nbtn{width:38px;height:38px;border-radius:50%;border:0;background:#F2ECE3;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:4px;row-gap:2px}
+.grid .h{text-align:center;color:var(--mut);font-size:11.5px;font-weight:700;padding:2px 0 4px}
+.grid .h.sun{color:var(--cor)}
+.grid .wk{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A3927E;padding:10px 4px 3px;border-top:1px solid #F1EADF;margin-top:4px}
+.grid .wk.first{border-top:0;margin-top:0;padding-top:2px}
+.cell{border-radius:14px;min-height:58px;padding:6px 2px 5px;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.cell.out{opacity:.3}
+.cell.today{background:var(--cor-l)}
+.cell.today .n{color:var(--cor)}
+.cell.sel{background:var(--teal);color:#fff}
+.cell.sel .pc{color:#E0F3EF}
+.cell .n{font-weight:800;font-size:16px;line-height:1.1}
+.cell.sun .n{color:var(--cor)}
+.cell.sel .n,.cell.sel.sun .n{color:#fff}
+.cell .pc{font-size:9.5px;color:var(--mut);margin-top:2px;white-space:nowrap}
+.cell .mk{display:flex;gap:3px;justify-content:center;margin-top:auto;padding-top:3px;min-height:9px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.d3{background:var(--cor)}.d2{background:var(--yel)}.d1{background:var(--sage)}.dp{background:var(--teal)}
+.cell.sel .dot{box-shadow:0 0 0 1.5px #fff}
+.moon{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;display:inline-block}
+.moon.P{background:#F2C94C;box-shadow:0 0 5px #F2C94C}.moon.T{background:#2E2721}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:14px 2px 0;padding-top:12px;border-top:1px solid #F1EADF}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend .moon{position:static}
+.dhead{display:flex;gap:14px;align-items:center}
+.dbig{width:58px;height:58px;border-radius:18px;background:var(--teal);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;flex:0 0 58px}
+.dname{font-weight:700;font-size:15px}
+.dwuku{font-size:18px;font-weight:800;color:var(--cor)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.ww{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:14px}
+.ww div{background:#FAF7F2;border-radius:12px;padding:7px 10px}
+.ww small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ww b{font-size:14px}
+/* LISTS (modal & dana) */
+.list .it{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F1EADF;align-items:flex-start}
+.list .it:last-child{border-bottom:0}
+.dbox{min-width:50px;text-align:center;background:#F5EFE5;border-radius:12px;padding:5px 3px;font-size:11px;color:var(--mut)}
+.dbox b{display:block;font-size:18px;color:var(--ink)}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.kpi div{border-radius:16px;padding:11px 12px}
+.kpi div:nth-child(1){background:var(--teal-l)}.kpi div:nth-child(2){background:var(--sage-l)}.kpi div:nth-child(3){background:var(--ora-l)}.kpi div:nth-child(4){background:var(--yel-l)}
+.kpi small{color:var(--mut);font-size:11.5px;font-weight:600;display:block}
+.kpi b{font-size:16.5px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:7px 0}
+.bar .lbl{width:36%;color:var(--mut)}
+.bar .tr{flex:1;background:#F2ECE3;border-radius:6px;height:10px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:6px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #EDE3D3;font-size:14px}
+.task input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex:0 0 20px}
+.task.done span{text-decoration:line-through;color:var(--mut)}
+.task.late span.dt{color:var(--cor);font-weight:700}
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tb th,table.tb td{padding:8px 4px;border-bottom:1px solid #F1EADF;text-align:left;vertical-align:top}
+table.tb td.r,table.tb th.r{text-align:right}
+table.tb input{padding:6px 8px;border-radius:10px}
+.week{border-radius:16px;padding:10px 12px;margin:8px 0;background:#FAF7F2;border-left:5px solid var(--sage)}
+.week.Padat{border-color:var(--cor);background:#FDF3EF}.week.Sedang{border-color:var(--yel);background:#FDF8EA}
+.preview{background:var(--teal-l);color:#1C5E56;border-radius:14px;padding:10px 12px;font-size:13.5px;margin-top:8px}
+.banner{display:none}
+.gd{background:#fff;border-radius:20px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+.gd summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;font-weight:700;font-size:15.5px;position:relative}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);transition:.2s}
+.gd[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.gd[open] summary{color:var(--cor)}
+.gb{padding:0 16px 14px;font-size:14px;line-height:1.55}
+.gb p{margin:6px 0}.gb ol,.gb ul{margin:6px 0;padding-left:20px}.gb li{margin:4px 0}
+.gb code{background:#F2ECE3;border-radius:6px;padding:1px 6px;font-size:12.5px}
+.gtw{overflow-x:auto;margin:8px 0}
+.gt{border-collapse:collapse;font-size:13px;min-width:100%}
+.gt th{background:var(--teal-l);color:#1F5E56;text-align:left;padding:7px 8px;font-size:12px}
+.gt td{padding:7px 8px;border-bottom:1px solid #F1EADF;vertical-align:top}
+.gsearch{margin:0 0 12px}
+.dwbox{margin-top:12px;padding-top:12px;border-top:1px solid #F1EADF}
+.dwd summary{cursor:pointer;font-weight:800;font-size:15px;list-style:none;padding:4px 0 8px}
+.dwd summary::-webkit-details-marker{display:none}
+.dwd summary::after{content:" ▾";color:var(--mut)}.dwd[open] summary::after{content:" ▴"}
+.dwsum{border-radius:12px;padding:8px 11px;font-size:13px;margin:6px 0;background:var(--yel-l);color:#6E520C}
+.dwsum.ok{background:var(--sage-l);color:#3E6633}.dwsum.bad{background:var(--cor-l);color:#A63F2C}
+.dwh{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+.dwr{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #EEE5D6;font-size:13.5px}
+.dwr i{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:0 0 9px;background:var(--sage)}
+.dwr.bd i{background:var(--cor)}.dwr.mx i{background:var(--yel)}
+.dwr span{display:block;color:var(--mut);font-size:12.5px}
+.chips.wrapc{flex-wrap:wrap;overflow:visible}
+/* NAV */
+nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-radius:32px;box-shadow:0 10px 30px rgba(60,40,15,.16);display:flex;gap:2px;padding:7px;z-index:20}
+nav button{flex:1;min-width:0;border:0;background:none;border-radius:24px;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#A89A88;font:inherit;font-size:10.5px;font-weight:700;position:relative;cursor:pointer;transition:background .2s,color .2s}
+nav button svg{width:24px;height:24px}
+nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav button.on{background:var(--cor);color:#fff;box-shadow:0 6px 16px rgba(230,109,80,.38)}
+nav .badge{position:absolute;top:1px;left:calc(50% + 4px);background:#D8402F;color:#fff;font-size:10px;font-style:normal;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+/* MODAL */
+#modal{display:none;position:fixed;inset:0;background:rgba(35,28,21,.45);z-index:50;overflow:auto;padding:16px 10px calc(16px + env(safe-area-inset-bottom))}
+#modal .box{background:#fff;max-width:560px;margin:0 auto;border-radius:28px;padding:20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+#modal h2{margin:0 0 6px;font-size:19px;font-weight:800}
+.seg{display:flex;background:#F2ECE3;border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font:inherit;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:60;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(min-width:640px){.cell{min-height:72px}.grid{column-gap:8px}.cell .n{font-size:18px}.hero h1{font-size:30px}.kpi{grid-template-columns:repeat(4,1fr)}nav button{font-size:11.5px}}
+@media(max-width:350px){.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="Menu utama"></nav>
+<div id="modal"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   KALENDER BALI KELUARGA — aplikasi offline (1 file)
+   Pawukon dihitung algoritmis (berlaku untuk semua tahun).
+   Purnama/Tilem & sasih 2025–2028: data rujukan (lihat Panduan §14).
+   Di luar 2025–2028: perkiraan astronomis (±1 hari), tanpa nama sasih.
+   ===================================================================== */
+// CORE-START
+const DAY=864e5;
+const mod=(a,n)=>((a%n)+n)%n;
+const dnOf=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/DAY);
+const ymd=dn=>{const t=new Date(dn*DAY);return[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]};
+const pad=n=>String(n).padStart(2,'0');
+const iso=dn=>{const[y,m,d]=ymd(dn);return y+'-'+pad(m)+'-'+pad(d)};
+const fromIso=s=>{const[y,m,d]=String(s).split('-').map(Number);return dnOf(y,m,d)};
+const dow=dn=>mod(dn+4,7);
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const WUKU=['Sinta','Landep','Ukir','Kulantir','Tolu','Gumbreg','Wariga','Warigadean','Julungwangi','Sungsang','Dungulan','Kuningan','Langkir','Medangsia','Pujut','Pahang','Krulut','Merakih','Tambir','Medangkungan','Matal','Uye','Menail','Prangbakat','Bala','Ugu','Wayang','Kelawu','Dukut','Watugunung'];
+const SAPTA=['Redite','Soma','Anggara','Buda','Wraspati','Sukra','Saniscara'];
+const URIP_S=[5,4,3,7,8,6,9];
+const PANCA=['Umanis','Paing','Pon','Wage','Kliwon'];
+const URIP_P=[5,9,7,4,8];
+const TRI=['Pasah','Beteng','Kajeng'];
+const CATUR=['Sri','Laba','Jaya','Menala'];
+const SAD=['Tungleh','Aryang','Urukung','Paniron','Was','Maulu'];
+const ASTA=['Sri','Indra','Guru','Yama','Ludra','Brahma','Kala','Uma'];
+const SANGA=['Dangu','Jangur','Gigis','Nohan','Ogan','Erangan','Urungan','Tulus','Dadi'];
+const DASA=['Pandita','Pati','Suka','Duka','Sri','Manuh','Manusa','Raja','Dewa','Raksasa'];
+const SASIH=['Kasa','Karo','Ketiga','Kapat','Kelima','Kenam','Kepitu','Kewulu','Kesanga','Kedasa','Jiyestha','Sadha'];
+const EPOCH=dnOf(2025,9,7); // Redite Paing Sinta (Galungan 19-11-2025 = hari ke-73)
+
+function pawD(dn){return mod(dn-EPOCH,210)}
+function pawukon(dn){
+  const d=pawD(dn),w=Math.floor(d/7),s=d%7,p=(d+1)%5,urip=URIP_S[s]+URIP_P[p];
+  const catur=d<71?d%4:(d<=73?2:(d+2)%4);
+  const asta=d<71?d%8:(d<=73?6:(d+6)%8);
+  const sanga=d<4?0:(d-3)%9;
+  return{d,w,s,p,urip,wuku:WUKU[w],sapta:SAPTA[s],panca:PANCA[p],
+    eka:urip%2?'Luang':'—',dwi:urip%2?'Pepet':'Menga',tri:TRI[d%3],catur:CATUR[catur],
+    sad:SAD[d%6],asta:ASTA[asta],sanga:SANGA[sanga],dasa:DASA[urip%10],triI:d%3};
+}
+
+/* Purnama/Tilem 2025–2028 — sumber: lihat Panduan §14 */
+const LUNAR_SRC=`2025-01-14 P Kepitu|2025-01-28 T Kepitu|2025-02-12 P Kewulu|2025-02-27 T Kewulu|2025-03-14 P Kesanga|2025-03-28 T Kesanga|2025-04-12 P Kedasa|2025-04-27 T Kedasa|2025-05-12 P Jiyestha|2025-05-27 T Jiyestha|2025-06-10 P Sadha|2025-06-25 T Sadha|2025-07-10 P Kasa|2025-07-25 T Kasa|2025-08-08 P Karo|2025-08-23 T Karo|2025-09-07 P Ketiga|2025-09-22 T Ketiga|2025-10-06 P Kapat|2025-10-21 T Kapat|2025-11-05 P Kelima|2025-11-20 T Kelima|2025-12-04 P Kenam|2025-12-19 T Kenam|2026-01-03 P Kepitu|2026-01-18 T Kepitu|2026-02-02 P Kewulu|2026-02-16 T Kewulu|2026-03-03 P Kesanga|2026-03-18 T Kesanga|2026-04-02 P Kedasa|2026-04-16 T Kedasa|2026-05-01 P Jiyestha|2026-05-16 T Jiyestha|2026-05-31 P Sadha|2026-06-14 T Sadha|2026-06-29 P Kasa|2026-07-14 T Kasa|2026-07-29 P Karo|2026-08-12 T Karo|2026-08-27 P Ketiga|2026-09-11 T Ketiga|2026-09-26 P Kapat|2026-10-11 T Kapat|2026-10-25 P Kelima|2026-11-09 T Kelima|2026-11-24 P Kenam|2026-12-09 T Kenam|2026-12-23 P Kepitu|2027-01-07 T Kepitu|2027-01-22 P Kewulu|2027-02-06 T Kewulu|2027-02-20 P Kesanga|2027-03-07 T Kesanga|2027-03-22 P Kedasa|2027-04-06 T Kedasa|2027-04-20 P Jiyestha|2027-05-05 T Jiyestha|2027-05-20 P Mala Jiyestha|2027-06-04 T Mala Jiyestha|2027-06-19 P Sadha|2027-07-03 T Sadha|2027-07-18 P Kasa|2027-08-02 T Kasa|2027-08-17 P Karo|2027-08-31 T Karo|2027-09-15 P Ketiga|2027-09-30 T Ketiga|2027-10-15 P Kapat|2027-10-29 T Kapat|2027-11-13 P Kelima|2027-11-28 T Kelima|2027-12-13 P Kenam|2027-12-28 T Kenam|2028-01-11 P Kepitu|2028-01-26 T Kepitu|2028-02-10 P Kewulu|2028-02-25 T Kewulu|2028-03-10 P Kesanga|2028-03-25 T Kesanga|2028-04-09 P Kedasa|2028-04-24 T Kedasa|2028-05-08 P Jiyestha|2028-05-23 T Jiyestha|2028-06-07 P Sadha|2028-06-22 T Sadha|2028-07-06 P Kasa|2028-07-21 T Kasa|2028-08-05 P Karo|2028-08-20 T Karo|2028-09-04 P Ketiga|2028-09-18 T Ketiga|2028-10-03 P Kapat|2028-10-18 T Kapat|2028-11-02 P Kelima|2028-11-16 T Kelima|2028-12-01 P Kenam|2028-12-16 T Kenam|2028-12-31 P Kepitu`;
+const LUN=(()=>{
+  const tab=LUNAR_SRC.split('|').map(s=>{const[a,k,...n]=s.split(' ');return{dn:fromIso(a),kind:k,sasih:n.join(' '),approx:false}});
+  const lo=tab[0].dn-3,hi=tab[tab.length-1].dn+3,out=[...tab];
+  // perkiraan astronomis (fase rata-rata) untuk tahun di luar tabel, zona WITA
+  const k0=Math.floor((dnOf(2000,1,1)-10957)/29.53)-5;
+  for(let k=k0;k<k0+900;k++){
+    for(const [half,kind] of [[0,'T'],[0.5,'P']]){
+      const jd=2451550.09766+29.530588861*(k+half);
+      const dn=Math.floor(jd-2440587.5+8/24);
+      if(dn>=lo&&dn<=hi)continue;
+      if(dn<dnOf(2000,1,1)||dn>dnOf(2060,12,31))continue;
+      out.push({dn,kind,sasih:'',approx:true});
+    }
+  }
+  return out.sort((a,b)=>a.dn-b.dn);
+})();
+const LUNMAP=new Map(LUN.map(e=>[e.dn,e]));
+function lunarInfo(dn){
+  let lo=0,hi=LUN.length;
+  while(lo<hi){const m=(lo+hi)>>1;if(LUN[m].dn<dn)lo=m+1;else hi=m}
+  const nx=LUN[lo];if(!nx)return null;
+  if(nx.dn===dn)return{kind:nx.kind,num:15,phase:nx.kind==='P'?'Penanggal':'Pangelong',label:nx.kind==='P'?'Purnama':'Tilem',sasih:nx.sasih,approx:nx.approx};
+  const gap=nx.dn-dn,num=Math.max(1,15-gap);
+  return{kind:null,num,phase:nx.kind==='P'?'Penanggal':'Pangelong',label:'',sasih:nx.sasih,approx:nx.approx};
+}
+function nyepiDn(y){
+  const t=LUN.find(e=>!e.approx&&e.kind==='T'&&e.sasih==='Kesanga'&&ymd(e.dn)[0]===y);
+  return t?t.dn+1:null;
+}
+function sakaYear(dn){const y=ymd(dn)[0];const n=nyepiDn(y)??dnOf(y,3,20);return dn>=n?y-78:y-79}
+
+/* Rerainan berbasis Pawukon: indeks hari (0–209) → [nama, level] ; level 3=hari raya, 2=rerainan, 1=rutin */
+const PAW_RULES={0:['Banyu Pinaruh',2],1:['Soma Ribek',2],2:['Sabuh Mas',2],3:['Hari Raya Pagerwesi',3],
+ 13:['Tumpek Landep',2],48:['Tumpek Wariga (Uduh/Bubuh/Pengatag)',2],67:['Sugihan Jawa',2],68:['Sugihan Bali',2],
+ 70:['Penyekeban',2],71:['Penyajaan',2],72:['Penampahan Galungan',3],73:['Hari Raya Galungan',3],74:['Umanis Galungan',3],
+ 76:['Pemaridan Guru',1],77:['Ulihan',1],78:['Pemacekan Agung',2],82:['Penampahan Kuningan',2],83:['Hari Raya Kuningan',3],
+ 84:['Umanis Kuningan',2],50:['Soma Paing Warigadean',2],54:['Hari Bhatari Sri',2],108:['Buda Kliwon Pegatwakan',2],118:['Tumpek Krulut',2],153:['Tumpek Kandang (Uye)',2],
+ 188:['Tumpek Wayang',2],192:['Buda Cemeng Kelawu',2],203:['Watugunung Runtuh',1],204:['Candung Watang',1],
+ 205:['Paid-paidan',1],206:['Urip Kelantas',1],207:['Patetegan',1],208:['Pangredanan',1],209:['Hari Raya Saraswati',3]};
+function rerainan(dn){
+  const P=pawukon(dn),L=lunarInfo(dn),out=[];
+  const r=PAW_RULES[P.d];if(r)out.push({name:r[0],level:r[1]});
+  if(P.triI===2&&P.p===4)out.push({name:'Kajeng Kliwon '+(L&&L.phase==='Pangelong'?'Uwudan':'Enyitan'),level:1});
+  if(!r&&P.s===3&&P.p===4)out.push({name:'Buda Kliwon '+P.wuku,level:1});
+  if(!r&&P.s===3&&P.p===3)out.push({name:'Buda Cemeng '+P.wuku,level:1});
+  if(P.s===2&&P.p===4)out.push({name:'Anggara Kasih '+P.wuku,level:1});
+  const e=LUNMAP.get(dn);
+  if(e)out.push({name:(e.kind==='P'?'Purnama':'Tilem')+(e.sasih?' '+e.sasih:'')+(e.approx?' (perkiraan)':''),level:2,moon:e.kind});
+  const nx=LUNMAP.get(dn+1);
+  if(nx&&!nx.approx&&nx.kind==='T'&&nx.sasih==='Kepitu')out.push({name:'Siwaratri',level:3});
+  if(e&&!e.approx&&e.kind==='T'&&e.sasih==='Kesanga')out.push({name:'Tawur Kesanga / Pengerupukan',level:3});
+  const pv=LUNMAP.get(dn-1);
+  if(pv&&!pv.approx&&pv.kind==='T'&&pv.sasih==='Kesanga')out.push({name:'Hari Raya Nyepi (Tahun Baru Saka '+(ymd(dn)[0]-78)+')',level:3});
+  const pv2=LUNMAP.get(dn-2);
+  if(pv2&&!pv2.approx&&pv2.kind==='T'&&pv2.sasih==='Kesanga')out.push({name:'Ngembak Geni',level:2});
+  return out;
+}
+/* ===== INGKEL, JEJEPAN, PANCASUDA ===== */
+const INGKEL=['Wong','Sato','Mina','Manuk','Taru','Buku'];
+const INGKEL_ARTI={Wong:'manusia — hindari memulai urusan yang menyangkut orang (mengangkat pekerja, ikatan kerja sama)',Sato:'hewan berkaki empat — hindari membeli, menyembelih, atau mulai memelihara ternak',Mina:'ikan — hindari menangkap, membeli, atau mulai memelihara ikan',Manuk:'unggas/burung — hindari membeli atau mulai memelihara unggas',Taru:'pepohonan — hindari menebang, menanam, atau mengolah kayu',Buku:'tumbuhan beruas (bambu, tebu) — hindari menebang atau menanamnya'};
+const JEJEPAN=['Mina','Taru','Sato','Patra','Wong','Paksi'];
+/* Pancasuda: tabel 35 kombinasi, diuji terhadap 25 tanggal rujukan */
+function pancasuda(s,p){return PS_TABLE[s][p]}
+const PS_TABLE=[
+ ['Sumur Sinaba','Wisesa Segara','Bumi Kepetak','Satria Wibawa','Lebu Katiup'],
+ ['Tunggak Semi','Bumi Kepetak','Sumur Sinaba','Wisesa Segara','Satria Wirang'],
+ ['Wisesa Segara','Satria Wirang','Satria Wibawa','Lebu Katiup','Sumur Sinaba'],
+ ['Sumur Sinaba','Wisesa Segara','Bumi Kepetak','Satria Wibawa','Lebu Katiup'],
+ ['Satria Wibawa','Lebu Katiup','Satria Wirang','Tunggak Semi','Bumi Kepetak'],
+ ['Satria Wirang','Tunggak Semi','Lebu Katiup','Sumur Sinaba','Wisesa Segara'],
+ ['Bumi Kepetak','Satria Wibawa','Wisesa Segara','Satria Wirang','Tunggak Semi']];
+const SASIH_NO={Kasa:1,Karo:2,Ketiga:3,Kapat:4,Kelima:5,Kenam:6,Kepitu:7,Kewulu:8,Kesanga:9,Kedasa:10,Jiyestha:11,Sadha:12};
+function sasihNo(n){if(!n)return 0;return SASIH_NO[n.replace(/^Mala\s+/,'')]||0}
+
+/* ===== ALA AYUNING DEWASA (acuan umum) =====
+   Sumber: lihat Panduan §14. Deskripsi diringkas.
+   tag: nikah, bangun, usaha, dewa, manusa, pitra, tani, rapat, belajar, pergi; 'umum' = hindari untuk semua dewasa ayu */
+const DW=[
+ // ---- baik ----
+ ['Ayu Nulus','Redite Penanggal 6;Soma Penanggal 3;Anggara Penanggal 7;Buda Penanggal 12;Buda Penanggal 13;Wraspati Penanggal 5;Sukra Penanggal 1;Saniscara Penanggal 5','usaha bangun dewa manusa tani belajar','','Baik untuk segala usaha'],
+ ['Sedana Yoga','Redite Penanggal 8;Redite Pangelong 8;Redite Purnama;Redite Tilem;Soma Penanggal 3;Soma Pangelong 3;Anggara Penanggal 7;Anggara Pangelong 7;Buda Penanggal 2;Buda Pangelong 2;Buda Penanggal 3;Buda Pangelong 3;Wraspati Penanggal 4;Wraspati Pangelong 4;Wraspati Penanggal 5;Wraspati Pangelong 5;Wraspati Purnama;Wraspati Tilem;Sukra Penanggal 1;Sukra Pangelong 1;Sukra Penanggal 6;Sukra Pangelong 6;Saniscara Penanggal 5;Saniscara Pangelong 5;Saniscara Purnama;Saniscara Tilem','usaha','','Baik membuat alat/tempat dagang dan mulai berjualan; rezeki mudah'],
+ ['Subacara','Redite Penanggal 3;Redite Purnama;Soma Penanggal 3;Anggara Penanggal 2;Anggara Penanggal 7;Anggara Penanggal 8;Buda Penanggal 2;Buda Penanggal 3;Buda Penanggal 6;Wraspati Penanggal 5;Wraspati Penanggal 6;Sukra Penanggal 1;Sukra Penanggal 2;Sukra Penanggal 3;Saniscara Penanggal 4;Saniscara Penanggal 5','dewa manusa rapat belajar','','Baik untuk upacara apa pun, menyusun rencana/aturan, melantik, mulai latihan'],
+ ['Dewasa Ngelayang','Redite Penanggal 1;Redite Penanggal 8;Anggara Penanggal 7;Buda Penanggal 2;Buda Penanggal 3;Wraspati Penanggal 4;Sukra Penanggal 6;Saniscara Penanggal 5','bangun','','Baik membangun rumah dan membuat perahu'],
+ ['Dewa Ngelayang','Redite Penanggal 6;Soma Penanggal 3;Anggara Penanggal 3;Anggara Penanggal 7;Buda Penanggal 3;Buda Penanggal 13;Buda Purnama;Wraspati Penanggal 5;Sukra Penanggal 1;Saniscara Penanggal 4','dewa pitra','','Baik membangun bangunan suci, dewa yadnya dan pitra yadnya'],
+ ['Dauh Ayu','Redite Penanggal 4;Redite Pangelong 4;Redite Penanggal 5;Redite Pangelong 5;Redite Penanggal 6;Redite Pangelong 6;Soma Penanggal 2;Soma Pangelong 2;Soma Penanggal 3;Soma Pangelong 3;Soma Penanggal 5;Soma Pangelong 5;Anggara Penanggal 5;Anggara Pangelong 5;Anggara Penanggal 7;Anggara Pangelong 7;Anggara Penanggal 8;Anggara Pangelong 8;Buda Penanggal 4;Buda Pangelong 4;Wraspati Penanggal 1;Wraspati Pangelong 1;Wraspati Penanggal 4;Wraspati Pangelong 4;Sukra Penanggal 1;Sukra Pangelong 1;Sukra Penanggal 5;Sukra Pangelong 5;Sukra Penanggal 6;Sukra Pangelong 6;Saniscara Penanggal 5;Saniscara Pangelong 5','rapat bangun','','Baik menyusun awig-awig/aturan dan membangun'],
+ ['Srigati','Kajeng Umanis Urukung;Kajeng Umanis Maulu','tani','','Baik menyimpan dan mengambil padi di lumbung'],
+ ['Srigati Munggah','Umanis Urukung','tani','','Baik menanam bibit padi dan upacara lumbung; kurang baik meminjam/menjual beras'],
+ ['Amerta Dewa','Redite Penanggal 6;Redite Pangelong 6;Soma Penanggal 7;Soma Pangelong 7;Anggara Penanggal 3;Anggara Pangelong 3;Buda Penanggal 2;Buda Pangelong 2;Wraspati Penanggal 5;Wraspati Pangelong 5;Sukra Penanggal 1;Sukra Pangelong 1;Saniscara Penanggal 4;Saniscara Pangelong 4','dewa manusa pitra','','Baik untuk panca yadnya dan membangun tempat suci'],
+ ['Amerta Dewata','Sukra Penanggal 12','dewa manusa pitra','','Baik untuk semua upacara'],
+ ['Amerta Gati','Redite Penanggal 3;Redite Penanggal 6;Soma Penanggal 7;Anggara Penanggal 3;Buda Penanggal 2;Buda Penanggal 3;Wraspati Penanggal 5;Sukra Penanggal 1;Sukra Penanggal 12;Saniscara Penanggal 4;Saniscara Penanggal 7','usaha tani','','Baik memulai usaha dan bercocok tanam'],
+ ['Amertayoga','Soma Landep;Soma Krulut;Soma Ugu;Soma Dukut;Soma Tolu;Soma Medangsia;Soma Medangkungan;Soma Menail;Wraspati Penanggal 4;Saniscara Penanggal 5;Kedasa Penanggal 4;Sadha Penanggal 1','bangun usaha','','Baik membangun dan memulai usaha'],
+ ['Ayu Badra','Redite Penanggal 3;Soma Penanggal 7;Soma Penanggal 10;Anggara Penanggal 3;Buda Penanggal 12;Wraspati Penanggal 10;Saniscara Penanggal 11','usaha tani bangun','','Baik untuk usaha, bercocok tanam, membangun'],
+ ['Dewa Werdi','Sukra Wage Penanggal 10','dewa manusa','','Baik untuk dewa yadnya dan potong gigi'],
+ ['Dewasa Mentas','Wraspati Penanggal 5;Wraspati Purnama','dewa manusa pitra bangun','','Baik untuk segala yadnya, penyucian, dan membangun'],
+ ['Siwa Sampurna','Wraspati Penanggal 4;Wraspati Penanggal 5;Wraspati Penanggal 10','dewa manusa pitra belajar bangun','','Baik untuk semua upacara, belajar, dan membangun'],
+ ['Kamajaya','Buda Penanggal 2;Buda Penanggal 3;Buda Penanggal 7','nikah bangun belajar','','Baik untuk pernikahan, membangun, dan belajar'],
+ ['Derman Bagia','Soma Penanggal 2;Soma Penanggal 3;Soma Penanggal 5;Soma Penanggal 12','nikah bangun belajar','','Baik untuk menikah, membangun, belajar menari'],
+ ['Dasa Guna','Buda Tilem;Buda Purnama','dewa rapat','','Baik membangun bangunan suci dan melantik pejabat'],
+ ['Amerta Murti','Buda Kliwon Penanggal 12','manusa','','Baik untuk upacara potong gigi'],
+ ['Dirgayusa','Buda Pon Penanggal 10','manusa','','Baik untuk upacara potong gigi'],
+ ['Cintamanik','Buda Sinta;Buda Ukir;Buda Tolu;Buda Wariga;Buda Julungwangi;Buda Dungulan;Buda Langkir;Buda Pujut;Buda Krulut;Buda Tambir;Buda Matal;Buda Menail;Buda Bala;Buda Wayang;Buda Dukut','manusa','','Baik untuk upacara potong rambut'],
+ ['Amerta Bumi','Soma Wage Penanggal 1;Buda Pon Penanggal 10','nikah','','Baik untuk pernikahan'],
+ ['Purnasuka','Sukra Umanis Purnama','nikah dewa','','Baik memulai karya upacara dan menikah, tanpa melihat sasih'],
+ ['Dasa Amerta','Sukra Paing Penanggal 10','nikah manusa','','Baik untuk penyucian diri, potong gigi, menikah'],
+ ['Panca Amerta','Buda Paing Penanggal 5','nikah manusa','','Baik untuk pernikahan dan penyucian diri'],
+ ['Panca Werdi','Soma Paing Penanggal 5','manusa','','Baik untuk potong gigi dan potong rambut'],
+ ['Purnama Danta','Buda Kliwon Purnama','nikah dewa manusa','','Baik dipakai dewasa ayu'],
+ ['Guntur Graha','Wraspati Medangsia;Wraspati Merakih;Saniscara Medangkungan;Saniscara Ugu;Buda Landep;Buda Tolu','bangun','','Baik membangun atau pindah rumah'],
+ ['Kala Graha','Soma Landep;Saniscara Tolu','bangun','','Baik membangun tempat tinggal'],
+ ['Jiwa Menganti','Soma Tambir;Wraspati Landep;Wraspati Medangkungan;Sukra Wariga;Sukra Bala;Saniscara Watugunung','tani usaha','','Baik bercocok tanam dan memulai usaha'],
+ ['Buda Suka','Buda Kliwon Tilem','usaha bangun','','Baik untuk segala pekerjaan'],
+ ['Buda Ireng','Buda Wage Tilem','usaha bangun','','Baik untuk segala pekerjaan'],
+ ['Amerta Akasa','Anggara Purnama','dewa pitra','','Baik untuk pitra dan dewa yadnya'],
+ ['Amerta Buwana','Redite Purnama;Soma Purnama;Anggara Purnama','dewa pitra','','Baik untuk dewa dan pitra yadnya'],
+ ['Amerta Sari','Buda Purnama','dewa','','Baik untuk upacara di sanggah/merajan'],
+ ['Amerta Danta','Redite Penanggal 6;Soma Penanggal 5;Anggara Penanggal 4;Buda Penanggal 3;Wraspati Penanggal 2;Sukra Penanggal 1;Saniscara Penanggal 7;Soma Purnama;Buda Penanggal 10','manusa','','Baik untuk tapa, yoga, penyucian diri'],
+ ['Amerta Masa','Sukra Purnama','dewa bangun tani','','Baik untuk dewa yadnya, membangun, bercocok tanam'],
+ ['Dina Mandi','Anggara Purnama;Wraspati Penanggal 2;Sukra Penanggal 14;Saniscara Penanggal 3','manusa','','Baik untuk penyucian diri dan memberi petuah'],
+ ['Dirgahayu','Anggara Pon Pandita','belajar','','Baik untuk mulai belajar'],
+ ['Dewa Stata','Redite Penanggal 10;Soma Penanggal 9;Anggara Penanggal 6;Buda Penanggal 8;Wraspati Penanggal 7;Sukra Penanggal 9;Saniscara Penanggal 10','dewa manusa pitra','','Baik untuk panca yadnya'],
+ ['Ayu Dana','Sukra Purnama','dewa manusa pitra','','Baik untuk panca yadnya dan berdana punia'],
+ ['Istri Payasan','Soma Penanggal 8','bangun tani','','Baik untuk melaspas dan menanam'],
+ ['Ratu Ngemban Putra','Sukra Penanggal 5','bangun rapat','','Baik membangun dan melantik pejabat'],
+ ['Dina Jaya','Redite Penanggal 6;Soma Penanggal 5;Buda Penanggal 3;Wraspati Penanggal 2;Sukra Penanggal 1;Saniscara Penanggal 7','belajar','','Baik belajar menari dan hal yang butuh keunggulan'],
+ ['Amerta Dadi','Soma Beteng;Purnama Kajeng','dewa','','Baik untuk dewa yadnya dan pemujaan leluhur'],
+ ['Amerta Pageh','Saniscara Purnama','dewa','','Baik untuk dewa yadnya'],
+ ['Amerta Wija','Wraspati Purnama','dewa tani','','Baik untuk dewa yadnya dan menanam biji-bijian'],
+ ['Amerta Kundalini','Buda Landep Penanggal 2;Buda Landep Penanggal 12;Wraspati Landep Penanggal 10;Buda Tolu Penanggal 2;Buda Tolu Penanggal 10;Soma Warigadean Penanggal 5;Buda Warigadean Penanggal 6;Buda Julungwangi Penanggal 13;Redite Langkir Penanggal 1;Redite Langkir Penanggal 11;Buda Pujut Penanggal 2;Buda Pujut Penanggal 12;Wraspati Medangkungan Penanggal 5;Wraspati Medangkungan Purnama;Soma Prangbakat Penanggal 1;Soma Prangbakat Penanggal 8;Soma Dukut Penanggal 1;Soma Dukut Penanggal 7;Soma Dukut Purnama','tani dewa','','Baik bercocok tanam dan kegiatan yadnya'],
+ ['Amerta Dewa Jaya','Soma Penanggal 3;Soma Penanggal 8','usaha','','Baik untuk hal yang menuntut keunggulan'],
+ ['Catur Laba','Redite Umanis;Soma Wage;Buda Pon;Saniscara Paing','pergi manusa pitra','','Baik bepergian (ke utara), manusa dan pitra yadnya'],
+ ['Sedana Tiba','Wraspati Wage Penanggal 7','dewa pitra','','Baik untuk pitra dan dewa yadnya di merajan'],
+ ['Sampi Gumarang Turun','Pon Tungleh','tani bangun','','Baik menanam padi/jagung dan membangun rumah'],
+ ['Swarga Menge','Anggara Pon Ukir Penanggal 11;Wraspati Paing Kulantir','pitra','','Baik untuk pitra yadnya'],
+ ['Upadana Amerta','Redite Penanggal 1;Redite Penanggal 6;Redite Penanggal 8;Redite Penanggal 10','tani usaha','','Baik menanam, membuat alat dagang, mulai berjualan'],
+ ['Werdi Suka','Buda Wage Penanggal 10','dewa','','Baik untuk dewa yadnya'],
+ ['Wisesa','Buda Paing Penanggal 13','manusa','','Baik untuk upacara mabersih/dwijati dan mapeningan'],
+ ['Wredhi Guna','Buda Wage Penanggal 5 Kasa','dewa manusa pitra','','Baik untuk semua panca yadnya'],
+ ['Tunut Masih','Redite Merakih;Soma Julungwangi;Soma Kuningan;Soma Langkir;Soma Wayang;Anggara Krulut;Anggara Prangbakat;Wraspati Sinta;Sukra Tambir;Sukra Uye','rapat belajar','','Baik membentuk organisasi, membuka sekolah, melatih ternak'],
+ ['Semut Sedulur','Sukra Pon;Saniscara Wage;Redite Kliwon','rapat','pitra','Baik gotong royong dan membentuk kelompok; tidak baik mengubur'],
+ ['Kala Gotongan','Sukra Kliwon;Saniscara Umanis;Redite Paing','usaha','pitra','Baik memulai usaha; tidak baik mengubur/membakar jenazah'],
+ ['Pepedan','Redite Tolu;Redite Julungwangi;Redite Sungsang;Redite Dungulan;Redite Pujut;Redite Medangkungan;Redite Matal;Redite Menail;Redite Bala;Redite Ugu;Redite Wayang;Redite Kelawu;Redite Watugunung;Redite Uye;Soma Warigadean;Soma Medangsia;Soma Krulut;Soma Merakih;Soma Matal;Soma Uye;Soma Prangbakat;Soma Bala;Soma Ugu;Soma Wayang;Soma Dukut;Anggara Sinta;Anggara Ukir;Anggara Tolu;Anggara Wariga;Anggara Sungsang;Anggara Dungulan;Anggara Langkir;Anggara Medangsia;Anggara Krulut;Anggara Merakih;Anggara Tambir;Anggara Medangkungan;Anggara Uye;Anggara Menail;Anggara Prangbakat;Anggara Bala;Anggara Ugu;Anggara Wayang;Anggara Dukut;Anggara Watugunung;Buda Kulantir;Buda Tolu;Buda Gumbreg;Buda Wariga;Buda Warigadean;Buda Julungwangi;Buda Dungulan;Buda Kuningan;Buda Pujut;Buda Pahang;Buda Merakih;Buda Menail;Buda Prangbakat;Buda Wayang;Buda Kelawu;Buda Watugunung;Wraspati Sinta;Wraspati Ukir;Wraspati Kulantir;Wraspati Wariga;Wraspati Warigadean;Wraspati Julungwangi;Wraspati Dungulan;Wraspati Medangsia;Wraspati Tambir;Wraspati Matal;Wraspati Menail;Wraspati Prangbakat;Wraspati Dukut;Sukra Landep;Sukra Kulantir;Sukra Medangsia;Sukra Pahang;Sukra Tambir;Sukra Medangkungan;Sukra Matal;Sukra Menail;Sukra Prangbakat;Sukra Bala;Sukra Wayang;Sukra Dukut;Saniscara Landep;Saniscara Ukir;Saniscara Wariga;Saniscara Julungwangi;Saniscara Sungsang;Saniscara Dungulan;Saniscara Langkir;Saniscara Menail;Saniscara Prangbakat;Saniscara Bala;Saniscara Wayang;Saniscara Dukut;Saniscara Watugunung','tani','','Baik membuka lahan baru; kurang baik membuat alat dari besi'],
+ // ---- hindari ----
+ ['Asuasa','Redite Ukir;Redite Pujut;Soma Medangsia;Anggara Wariga;Buda Prangbakat;Wraspati Dungulan;Sukra Kelawu','','umum usaha','Boros; tidak baik berbelanja dan dewasa ayu'],
+ ['Kala Sarang','Wariga;Krulut','','usaha','Boros; tidak baik berbelanja'],
+ ['Naga Naut','#NAGANAUT','','umum','Tidak baik dipakai dewasa ayu (penanggal/pangelong = nomor sasih)'],
+ ['Rangda Tiga','Wariga;Warigadean;Pujut;Pahang;Menail;Prangbakat','','nikah','Tidak baik untuk pawiwahan'],
+ ['Carik Walangati','Sinta;Gumbreg;Wariga;Sungsang;Kuningan;Prangbakat;Bala;Wayang;Kelawu;Watugunung','','nikah pitra bangun','Tidak baik menikah, ngaben, dan membangun rumah'],
+ ['Kaleburau','Redite Landep;Redite Ukir;Redite Warigadean;Redite Medangsia;Redite Wayang;Redite Watugunung;Soma Tilem;Soma Beteng;Anggara Wariga;Anggara Langkir;Anggara Uye;Anggara Bala;Anggara Matal;Buda Krulut;Buda Dukut;Buda Matal;Wraspati Medangkungan;Sukra Gumbreg;Sukra Kelawu;Saniscara Merakih;Saniscara Ugu','','umum pitra','Tidak baik untuk karya ayu, yadnya, dan ngaben'],
+ ['Kala Sor','Redite Ukir;Redite Julungwangi;Redite Pujut;Redite Matal;Redite Wayang;Soma Sinta;Soma Landep;Soma Warigadean;Soma Gumbreg;Soma Dungulan;Soma Medangsia;Soma Pahang;Soma Medangkungan;Soma Matal;Soma Ugu;Anggara Sinta;Anggara Kulantir;Anggara Wariga;Anggara Julungwangi;Anggara Langkir;Anggara Medangsia;Anggara Prangbakat;Anggara Bala;Anggara Dukut;Buda Ukir;Buda Warigadean;Buda Kuningan;Buda Langkir;Buda Merakih;Buda Menail;Buda Prangbakat;Buda Kelawu;Buda Watugunung;Wraspati Tolu;Wraspati Dungulan;Wraspati Krulut;Wraspati Menail;Wraspati Dukut;Sukra Ukir;Sukra Kulantir;Sukra Warigadean;Sukra Sungsang;Sukra Langkir;Sukra Pahang;Sukra Merakih;Sukra Uye;Sukra Menail;Sukra Kelawu;Saniscara Ukir;Saniscara Julungwangi;Saniscara Pujut;Saniscara Matal;Saniscara Wayang','','tani','Tidak baik untuk pekerjaan tanah: membajak, menanam, menggali'],
+ ['Kala Buingrau','Redite Indra;Soma Uma;Anggara Ludra;Buda Brahma;Wraspati Guru;Sukra Sri;Saniscara Yama','','bangun','Baik menebang kayu; tidak baik membangun dan memasang atap'],
+ ['Lebur Awu','Redite Indra;Soma Uma;Anggara Ludra;Buda Brahma;Wraspati Guru;Sukra Sri;Saniscara Yama','','nikah rapat bangun','Tidak baik menikah, rapat, membangun/mengatapi rumah'],
+ ['Titibuwuk','Redite Merakih;Redite Ugu;Redite Wayang;Redite Kelawu;Redite Watugunung;Soma Warigadean;Soma Julungwangi;Soma Medangkungan;Anggara Sinta;Anggara Wariga;Anggara Matal;Buda Landep;Buda Kulantir;Buda Tolu;Buda Sungsang;Buda Pujut;Buda Tambir;Buda Bala;Wraspati Gumbreg;Wraspati Langkir;Wraspati Krulut;Wraspati Uye;Wraspati Prangbakat;Sukra Ukir;Sukra Kuningan;Saniscara Pahang;Saniscara Matal;Saniscara Menail;Saniscara Dukut','','usaha bangun pergi','Tidak baik memulai pekerjaan penting dan bepergian'],
+ ['Geni Agung','Redite Umanis Penanggal 10;Anggara Wage Penanggal 8;Buda Pon Penanggal 14','','umum','Tidak baik dipakai dewasa'],
+ ['Sarik Agung','Buda Kulantir;Buda Dungulan;Buda Merakih;Buda Bala','','umum','Tidak baik untuk segala pekerjaan'],
+ ['Kala Tampak','Redite Tolu;Redite Langkir;Redite Matal;Redite Dukut;Soma Ukir;Soma Dungulan;Soma Tambir;Soma Wayang;Anggara Warigadean;Anggara Pahang;Anggara Prangbakat;Buda Sinta;Buda Julungwangi;Buda Krulut;Buda Bala;Wraspati Gumbreg;Wraspati Medangsia;Wraspati Uye;Wraspati Watugunung;Sukra Kulantir;Sukra Kuningan;Sukra Medangkungan;Sukra Kelawu;Saniscara Wariga;Saniscara Pujut;Saniscara Menail','','nikah','Tidak baik untuk pernikahan'],
+ ['Karna Sula','Redite Penanggal 2;Redite Pangelong 2;Anggara Penanggal 9;Anggara Pangelong 9;Saniscara Purnama;Saniscara Tilem','','nikah rapat','Tidak baik menikah, membeli hewan, dan rapat'],
+ ['Kala Dangu','Redite Tolu;Redite Langkir;Redite Uye;Redite Wayang;Soma Merakih;Anggara Ukir;Anggara Gumbreg;Anggara Dungulan;Anggara Krulut;Buda Sinta;Buda Julungwangi;Buda Tambir;Buda Kelawu;Wraspati Wariga;Wraspati Pujut;Wraspati Prangbakat;Sukra Dungulan;Sukra Matal;Sukra Menail;Sukra Ugu;Saniscara Warigadean;Saniscara Sungsang;Saniscara Dungulan;Saniscara Medangsia;Saniscara Pahang;Saniscara Medangkungan;Saniscara Bala;Saniscara Dukut;Saniscara Watugunung','','usaha pergi bangun','Tidak baik mulai bekerja, pindah, atau bepergian'],
+ ['Dina Carik','Redite Penanggal 12;Soma Penanggal 11;Anggara Penanggal 10;Buda Penanggal 9;Wraspati Penanggal 8;Sukra Penanggal 7;Saniscara Penanggal 6','','umum','Tidak baik dipakai dewasa'],
+ ['Geni Murub','Redite Penanggal 12;Soma Penanggal 11;Anggara Penanggal 10;Buda Penanggal 9;Wraspati Penanggal 8;Sukra Penanggal 7;Saniscara Penanggal 6','','bangun','Baik untuk pekerjaan api; tidak baik membangun dan mengatapi'],
+ ['Geni Rawana','Penanggal 2;Penanggal 4;Penanggal 8;Penanggal 11;Pangelong 3;Pangelong 4;Pangelong 9;Pangelong 13','','bangun tani','Baik pekerjaan api; tidak baik mengatapi, melaspas, menanam'],
+ ['Agni Agung Doyan Basmi','Anggara Purnama;Anggara Brahma','','bangun','Tidak baik membangun/mengatapi rumah'],
+ ['Kala Brahma','Redite Menail;Anggara Medangsia;Buda Sinta;Sukra Kulantir;Sukra Bala;Sukra Watugunung;Saniscara Langkir','','umum','Tidak baik — bermakna panas/penderitaan'],
+ ['Kala Garuda','Anggara Landep','','umum','Tidak baik dipakai dewasa ayu'],
+ ['Kala Bregala','Soma Landep','','umum','Tidak baik dipakai dewasa ayu'],
+ ['Amerta Papageran','Saniscara Purnama;Saniscara Yama','','umum','Tidak baik dipakai dewasa ayu'],
+ ['Mreta Sula','Wraspati Penanggal 7;Wraspati Pangelong 7','','dewa manusa pitra','Tidak baik untuk semua yadnya'],
+ ['Panca Prawani','Penanggal 4;Penanggal 8;Penanggal 14;Pangelong 4;Pangelong 8;Pangelong 14','','umum','Tidak baik dipakai dewasa ayu'],
+ ['Pati Paten','Sukra Penanggal 10;Sukra Pangelong 10;Sukra Tilem','','umum','Tidak baik untuk semua yadnya dan pekerjaan'],
+ ['Prabu Pendah','Sukra Penanggal 14','','rapat','Tidak baik untuk pelantikan'],
+ ['Prangewa','Anggara Penanggal 1','','rapat','Tidak baik untuk rapat — mudah memicu perselisihan'],
+ ['Purwani','Penanggal 14;Pangelong 14','','umum','Tidak baik dipakai dewasa'],
+ ['Purwanin Dina','Soma Wage;Anggara Kliwon;Buda Kliwon;Sukra Wage;Saniscara Kliwon','','umum','Tidak baik dipakai dewasa ayu'],
+ ['Salah Wadi','Sinta;Landep;Gumbreg;Sungsang;Dungulan;Pahang;Tambir;Medangkungan;Prangbakat;Bala;Wayang;Watugunung','','manusa pitra','Tidak baik untuk manusa dan pitra yadnya'],
+ ['Rarung Pagelangan','Wraspati Penanggal 6;Wraspati Pangelong 6','','manusa pitra','Tidak baik untuk manusa dan pitra yadnya'],
+ ['Ratu Megambahan','Saniscara Pangelong 6','','rapat','Tidak baik menyusun aturan/rencana dan melantik'],
+ ['Uncal Balung','Kuningan;Langkir;Medangsia;Pujut;Redite Paing Pahang;Soma Pon Pahang;Anggara Wage Pahang;Buda Kliwon Pahang;Dungulan','','umum','Tidak baik untuk sebagian besar karya penting'],
+ ['Sampi Gumarang Munggah','Pon Paniron','','tani','Tidak baik menanam padi dan jagung']
+];
+const KEG={nikah:'Pawiwahan / menikah',bangun:'Membangun / pindah rumah',usaha:'Mulai usaha / berdagang',dewa:'Dewa yadnya / odalan',manusa:'Manusa yadnya (otonan, metatah, potong rambut)',pitra:'Pitra yadnya / ngaben',tani:'Menanam / pertanian',rapat:'Rapat, awig-awig, pelantikan',belajar:'Mulai belajar / latihan',pergi:'Bepergian'};
+const TOK=(()=>{const m={};
+  SAPTA.forEach((v,i)=>m[v]=['s',i]);PANCA.forEach((v,i)=>m[v]=['p',i]);WUKU.forEach((v,i)=>m[v]=['w',i]);
+  TRI.forEach((v,i)=>m[v]=['t',i]);SAD.forEach((v,i)=>m[v]=['sd',i]);
+  ['Sri','Indra','Guru','Yama','Ludra','Brahma','Kala','Uma'].forEach((v,i)=>m[v]=['as',i]);
+  DASA.forEach((v,i)=>{if(!m[v])m[v]=['ds',i]});m.Pandita=['ds',0];
+  Object.keys(SASIH_NO).forEach(v=>m[v]=['sa',v]);
+  m.Dunggulan=m.Dungulan;m.Kulawu=m.Kelawu;m.Keliwon=m.Kliwon;m.Purnama=['P'];m.Tilem=['T'];return m})();
+const DWC=DW.map(([n,c,g,b,d])=>({n,g:g?g.split(' '):[],b:b?b.split(' '):[],d,c:c==='#NAGANAUT'?'NN':c.split(';').map(x=>{
+  const w=x.trim().split(/\s+/),out=[];for(let i=0;i<w.length;i++){if((w[i]==='Penanggal'||w[i]==='Pangelong')&&w[i+1]){out.push([w[i][0]==='P'&&w[i]==='Penanggal'?'pn':'pg',+w[i+1]]);i++}else if(TOK[w[i]])out.push(TOK[w[i]]);else out.push(['x',w[i]])}return out})}));
+function dayCtx(dn){const P=pawukon(dn),L=lunarInfo(dn);
+  const asta=ASTA.indexOf(P.asta),sad=SAD.indexOf(P.sad),dasa=DASA.indexOf(P.dasa);
+  return{P,L,s:P.s,p:P.p,w:P.w,t:P.triI,sd:sad,as:asta,ds:dasa,P_:L&&L.kind==='P',T_:L&&L.kind==='T',pn:L&&!L.kind&&L.phase==='Penanggal'?L.num:0,pg:L&&!L.kind&&L.phase==='Pangelong'?L.num:0,sa:L?L.sasih.replace(/^Mala\s+/,''):'',approx:!L||L.approx}}
+function tokOK(t,c){switch(t[0]){case's':return c.s===t[1];case'p':return c.p===t[1];case'w':return c.w===t[1];case't':return c.t===t[1];case'sd':return c.sd===t[1];case'as':return c.as===t[1];case'ds':return c.ds===t[1];case'sa':return c.sa===t[1];case'P':return c.P_;case'T':return c.T_;case'pn':return c.pn===t[1];case'pg':return c.pg===t[1];default:return false}}
+function dewasa(dn){const c=dayCtx(dn),out=[];
+  for(const d of DWC){let hit=false;
+    if(d.c==='NN'){const n=sasihNo(c.sa);hit=!!n&&(c.pn===n||c.pg===n)}
+    else hit=d.c.some(combo=>combo.every(t=>tokOK(t,c)));
+    if(hit)out.push(d)}
+  return out}
+function ingkel(dn){return INGKEL[pawukon(dn).w%6]}
+function jejepan(dn){return JEJEPAN[SAD.indexOf(pawukon(dn).sad)]}
+function nilaiKegiatan(dn,tag){const ds=dewasa(dn);const g=ds.filter(d=>d.g.includes(tag)),b=ds.filter(d=>d.b.includes(tag)||d.b.includes('umum'));return{g,b,ok:g.length>0&&b.length===0}}
+
+/* ===== WATAK KELAHIRAN (ringkasan sendiri; sumber: Panduan §14) ===== */
+const WATAK={
+ sapta:{Redite:'Gemar berderma dan tak suka direndahkan; urusan penting perlu dipersiapkan matang',Soma:'Sabar, setia, dan disayangi; cocok bertani, kadang mudah bersedih',Anggara:'Tekun dan gigih bekerja; perlu berhati-hati dalam urusan berat',Buda:'Berpikiran jernih, santun, dan pandai menabung',Wraspati:'Serba bisa, dermawan, tidak terlalu mengejar harta',Sukra:'Santun dan tekun olah batin; cocok bertani, perlu melawan rasa malas',Saniscara:'Bijaksana dan dihormati sebagai pelindung; perlu tetap waspada'},
+ panca:{Umanis:'Berani bicara terus terang; perlu menjaga agar tidak bertindak semaunya',Paing:'Rajin dan bersungguh-sungguh, walau sering melamun',Pon:'Humoris dan mudah mendapat teman baru',Wage:'Suka bekerja dan membangun; perlu menjaga kejujuran dan kesetiaan',Kliwon:'Berbakat dalam membangun dan pekerjaan konstruksi'},
+ tri:{Pasah:'Periang dan banyak bicara; perlu menjaga kejujuran pada teman',Beteng:'Tekun dan cakap dalam urusan pemujaan',Kajeng:'Pandai bicara namun cenderung boros; perlu mengatur keuangan'},
+ wuku:{Sinta:'Keras dan mudah tersinggung, namun ramah, halus budi, suka menolong',Landep:'Terbuka, pandai bergaul, rezeki baik, suka melindungi; kadang kurang konsisten',Ukir:'Halus, dermawan, cekatan; kadang ragu dan kurang tegas',Kulantir:'Ramah, mudah akrab, sabar tetapi tegas; agak boros',Tolu:'Tegas namun ramah, bertanggung jawab, berwawasan luas, suka berbagi',Gumbreg:'Jujur, cerdas, ingatan tajam, rezeki lancar; agak angkuh',Wariga:'Menarik dan romantis; pendirian mudah berubah dan mudah cemburu',Warigadean:'Tegas, bertanggung jawab, dan sopan; kurang suka berbagi',Julungwangi:'Terbuka, baik hati, suka menolong, disukai; perlu cermat mengatur keuangan',Sungsang:'Rajin dan suka menolong; mudah marah dan cenderung boros',Dungulan:'Berperasaan halus dan berpendirian kuat; mudah tersinggung, rezeki baik tapi boros',Kuningan:'Pandai mengambil hati dan bertanggung jawab; agak angkuh dan pemalu',Langkir:'Berprinsip kuat dan teguh; perlu menjaga diri dari sikap sombong',Medangsia:'Kuat, tegas, pantang menyerah, suka menolong; hati-hati dengan uang',Pujut:'Pendiam, sopan, berperasaan halus; sulit diredam saat marah',Pahang:'Keras kepala dan ingin menang sendiri, namun tak suka bermusuhan',Krulut:'Cerdas, bijaksana, teguh, tabah, dan percaya diri; rezeki baik',Merakih:'Teliti, tegas, tulus, pandai bergaul; cenderung suka pamer',Tambir:'Tertutup dan tabah; rezeki baik namun cenderung hemat berlebihan',Medangkungan:'Jujur dan tegas; perlu menjaga diri dari sikap pamer',Matal:'Tegas, berbudi luhur, berpikiran tajam; agak angkuh dan sulit diatur',Uye:'Pendiam, pandai, tutur kata halus; mudah cemburu dan pelupa',Menail:'Cerdas, santun, hati-hati, cekatan; sedikit tinggi hati',Prangbakat:'Tenang, tegas, pantang menyerah, sulit ditebak; rezeki baik',Bala:'Cerdas dan berpengaruh; perlu melatih kepedulian sosial',Ugu:'Bercita-cita tinggi dan peka; suka menyendiri, kadang ceroboh',Wayang:'Lembut, pandai bergaul, peka, suka membantu; senang dipuji',Kelawu:'Jujur, peduli, terbuka, berwibawa, dan humoris',Dukut:'Waspada, sopan, bertanggung jawab, hemat; agak angkuh',Watugunung:'Pendiam, pemalu, peka, dan bertanggung jawab'},
+ ps:{'Wisesa Segara':'Pemaaf, berhati lurus, berperasaan dalam, dan berpengaruh','Tunggak Semi':'Teguh mempertahankan pendapat; perlu belajar mengalah','Satria Wibawa':'Jujur dan terus terang, hidup nyaman dan terhormat','Sumur Sinaba':'Suka menolong, lembut hati, penyayang, dan dermawan','Bumi Kepetak':'Teguh pada prinsip dan tekun menuntaskan tugas; kurang suka bepergian','Satria Wirang':'Pemalu dan mudah tersulut emosi; perlu melatih pengendalian diri','Lebu Katiup':'Mudah goyah dan gelisah; perlu menetapkan arah hidup'}
+};
+function otonInfo(birthDn){const P=pawukon(birthDn),s=P.s,p=P.p;
+  const lt=LINTANG[p][s];
+  return{P,lt,dewaS:WK_SAPTA[P.sapta],dewaP:WK_PANCA[P.panca],ps:PS_TABLE[s][p],ingkel:INGKEL[P.w%6],jejepan:JEJEPAN[SAD.indexOf(P.sad)],
+   watak:[['Saptawara · '+P.sapta,WATAK.sapta[P.sapta]],['Pancawara · '+P.panca,WATAK.panca[P.panca]],['Triwara · '+P.tri,WATAK.tri[P.tri]],['Wuku · '+P.wuku,WATAK.wuku[P.wuku]],['Pancasuda · '+PS_TABLE[s][p],WATAK.ps[PS_TABLE[s][p]]],['Lintang · '+lt,LINTANG_W[lt]]],
+   sapuhLeger:P.w===26&&P.s===6&&P.p===4,wayang:P.w===26}}
+
+/* ===== PALELINTANGAN (35 lintang = saptawara × pancawara) =====
+   Sumber: lihat Panduan §14.
+   Watak: diringkas ulang dengan kata-kata sendiri. Urutan baris = PANCA (Umanis..Kliwon), kolom = SAPTA (Redite..Saniscara). */
+const LINTANG=[
+ ['Kala Sungsang','Kelapa Sunda','Kuda','Tangis','Sangkal Tikel','Banyak Angrem','Depat'],
+ ['Gajah','Dupa','Yuyu','Gajahmina','Salah Ukur','Bubu Bosor','Ru'],
+ ['Patrem','Hulanjar','Asu','Lumbung','Bade','Prau Pegat','Srengenge'],
+ ['Tenggala','Lembu','Perahu Sarat','Kartika','Kumba','Rebut Utang','Puwuh Atarung'],
+ ['Laweyan','Pedati Suung','Sidamalung','Atiwa-tiwa','Naga','Udang','Larung Paglangan']];
+const LINTANG_W={'Kala Sungsang':'Suka ikut campur dan sulit menerima nasihat; perlu lebih berhati-hati dalam bertindak','Kelapa Sunda':'Sopan dan ramah; berpeluang makmur lewat pertanian atau perkebunan; jaga diri dari mencampuri urusan orang','Kuda':'Nasib naik-turun; perlu mengendalikan rasa iri, campur tangan, dan kebiasaan berutang','Tangis':'Bijak dan adil; hidup diwarnai cobaan; kurangi mencampuri urusan orang','Sangkal Tikel':'Berhati mulia dan disukai banyak orang; mudah bersedih','Banyak Angrem':'Sabar, teliti, jujur; perlu belajar memaafkan dan merawat persahabatan','Depat':'Setia membela teman dan menyukai kemewahan; mudah dijadikan kambing hitam','Gajah':'Berwibawa, cepat makmur, banyak keturunan; kurang suka dikritik','Dupa':'Baik dan sopan, namun keras hati','Yuyu':'Mudah beruntung, setia kawan, dermawan; agak penakut dan berhitung soal keuntungan','Gajahmina':'Bahagia, rezeki lancar, waspada; perlu menahan sifat serakah','Salah Ukur':'Tekun menuntut ilmu spiritual; mudah berselisih dan menyinggung orang','Bubu Bosor':'Ramah dan disukai; rezeki cepat datang dan cepat pergi','Ru':'Disukai tokoh berpengaruh; cepat marah cepat reda, pemaaf; sebaiknya menghindari pertikaian','Patrem':'Perlu berhati-hati dalam pekerjaan di sawah dan saat memberi nasihat; cenderung menyukai kemewahan','Hulanjar':'Perlu menjaga ucapan dan janji agar tidak merugikan orang lain','Asu':'Berjiwa ksatria, dermawan, hati-hati; perlu mengendalikan rasa cemburu','Lumbung':'Dipercaya dan berwatak baik; mudah tersinggung dan senang dipuji sehingga peluang bisa terlewat','Bade':'Dalam palelintangan dikaitkan dengan masa rawan di usia paruh baya; utamakan kewaspadaan dan kesehatan','Prau Pegat':'Berhati welas asih; mudah bimbang; perlu menjauhi judi dan merawat hubungan','Srengenge':'Tahan banting dan disayangi orang berkuasa; perlu menjaga diri dari sikap pamer','Tenggala':'Masa kecil sulit, masa tua bahagia; dermawan dan pandai menyimpan perasaan, kadang egois','Lembu':'Teliti, jujur, peduli sesama; perlu mengendalikan amarah','Perahu Sarat':'Gemar mempelajari hal baru; mudah tersinggung dan iri, kerap jadi sasaran fitnah','Kartika':'Menarik, berkharisma, pandai menabung, suka kemewahan; jaga kesetiaan dalam hubungan','Kumba':'Masa kecil berat, dewasa berhasil dan disegani; ramah, adil, cocok bertani; perlu melepas dendam','Rebut Utang':'Jujur dan suka menolong, keras kepala; berhati-hati dengan utang dan benda tajam','Puwuh Atarung':'Mudah terkagum; perlu meredam kecenderungan bertengkar dan cemburu','Laweyan':'Sabar, sopan, pandai berdebat; keras kepala dan perlu menjauhi judi','Pedati Suung':'Rela berkorban, pandai berdebat, pemaaf; mudah tersinggung dan dimanfaatkan orang','Sidamalung':'Ramah dan pandai menyenangkan orang; perlu menahan diri dari mencari kesalahan orang lain','Atiwa-tiwa':'Ramah dan bertutur manis, mudah tersinggung; tradisi menekankan menjaga kesehatan sejak kecil','Naga':'Berbakat sastra, tenang menghadapi suka-duka, disegani lawan; mudah tersinggung','Udang':'Awal hidup sederhana, makmur di usia tua; cakap memimpin','Larung Paglangan':'Berhati lembut; hidup diwarnai cobaan dalam hubungan; perlu menjaga semangat dan harapan'};
+function lintang(dn){const P=pawukon(dn);return LINTANG[P.p][P.s]}
+/* Dewa penguasa kelahiran menurut lontar (sumber: Panduan §14) */
+const WK_SAPTA={Redite:'Dewa Indra',Soma:'Dewa Wisnu',Anggara:'Dewa Ludra (Rudra)',Buda:'Dewi Uma',Wraspati:'Dewa Guru',Sukra:'Dewi Sri',Saniscara:'Dewi Durga'};
+const WK_PANCA={Umanis:'Dewa Indra',Paing:'Dewa Brahma',Pon:'Dewa Mahadewa',Wage:'Dewa Wisnu',Kliwon:'Dewa Guru / Siwa'};
+
+
+// CORE-END
+
+/* =========================== STATE =========================== */
+const KEY='kalbali.keluarga.v1';
+const BLANK=()=>({events:[],plans:[],tx:[],settings:{showRutin:true,remind:[7,3,1]},settingsU:0,deleted:{},meta:{device:'',lastMerge:null},notified:{}});
+let S=BLANK();
+let storageOK=true;
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){storageOK=false}
+S=Object.assign(BLANK(),S);S.deleted=S.deleted||{};S.meta=Object.assign({device:'',lastMerge:null},S.meta||{});
+/* --- Sinkron (opsi B): cap waktu per item + catatan hapus --- */
+const COLS=['events','plans','tx'];
+let SNAP=new Map();
+const sig=it=>{const{u,...r}=it;return JSON.stringify(r)};
+function initSnap(){SNAP=new Map();for(const k of COLS)for(const it of S[k])SNAP.set(it.id,sig(it));SNAP.set('__settings',JSON.stringify(S.settings))}
+function stamp(){
+  const now=Date.now(),cur=new Set();
+  for(const k of COLS)for(const it of S[k]){cur.add(it.id);const j=sig(it);if(SNAP.get(it.id)!==j){if(SNAP.has(it.id)||!it.u)it.u=now;SNAP.set(it.id,j)}}
+  for(const id of [...SNAP.keys()])if(id!=='__settings'&&!cur.has(id)){S.deleted[id]=now;SNAP.delete(id)}
+  const sj=JSON.stringify(S.settings);if(SNAP.get('__settings')!==sj){S.settingsU=now;SNAP.set('__settings',sj)}
+}
+function save(noStamp){if(!noStamp)stamp();try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}catch(e){storageOK=false;toast('Gagal menyimpan — lakukan Backup')}}
+initSnap();
+function mergeData(base,inc){
+  const out=JSON.parse(JSON.stringify(base)),st={baru:0,diperbarui:0,dihapus:0,tetap:0};
+  const del=Object.assign({},out.deleted||{});
+  for(const[id,t]of Object.entries(inc.deleted||{}))if(!(del[id]>=t))del[id]=t;
+  for(const k of COLS){
+    const m=new Map((out[k]||[]).map(x=>[x.id,x]));
+    for(const it of(inc[k]||[])){if(!it||!it.id)continue;if(del[it.id]>=(it.u||0))continue;
+      const loc=m.get(it.id);
+      if(!loc){m.set(it.id,it);st.baru++}
+      else if((it.u||0)>(loc.u||0)){m.set(it.id,it);st.diperbarui++}else st.tetap++;}
+    for(const[id,x]of[...m])if(del[id]>=(x.u||0)){m.delete(id);if((base[k]||[]).some(b=>b.id===id))st.dihapus++}
+    out[k]=[...m.values()];
+  }
+  out.deleted=del;
+  if((inc.settingsU||0)>(out.settingsU||0)&&inc.settings){out.settings=inc.settings;out.settingsU=inc.settingsU}
+  return{data:out,st};
+}
+function exportPayload(){return JSON.stringify(Object.assign({},S,{notified:{},_app:'kalender-bali-keluarga',_ver:2,_exportedAt:new Date().toISOString(),_from:S.meta.device||'perangkat'}),null,1)}
+function exportName(){return'kalbali-'+((S.meta.device||'data').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'-'+iso(todayDn())+'.json'}
+async function shareBackup(){
+  const txt=exportPayload(),name=exportName();
+  try{const f=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Data Kalender Bali',text:'Data Kalender Bali dari '+(S.meta.device||'keluarga')+'. Buka aplikasi → Lainnya → Gabungkan data. Belum punya aplikasinya? Instal gratis: https://patradesa.github.io/kalender-bali-patradesa/'});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  dl(name,txt,'application/json');toast('Berbagi langsung tidak didukung — file diunduh');
+}
+function readJsonFile(file,cb){const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){alert('File bukan JSON yang valid');return}
+  if(!d||!Array.isArray(d.events)||!Array.isArray(d.plans)||!Array.isArray(d.tx)){alert('File ini bukan backup Kalender Bali Patra Desa');return}cb(d)};r.readAsText(file)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Math.round(+n||0).toLocaleString('id-ID');
+const todayDn=()=>{const n=new Date();return dnOf(n.getFullYear(),n.getMonth()+1,n.getDate())};
+const fmtD=dn=>{const[y,m,d]=ymd(dn);return HARI[dow(dn)]+', '+d+' '+BULAN[m-1]+' '+y};
+const fmtS=dn=>{const[y,m,d]=ymd(dn);return d+' '+BULAN[m-1].slice(0,3)+' '+y};
+const relD=n=>n===0?'hari ini':n===1?'besok':n===-1?'kemarin':n>0?'H-'+n:(-n)+' hari lalu';
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+
+/* =========================== ACARA PRIBADI =========================== */
+const JENIS={otonan:'Otonan',odalan:'Odalan/Piodalan',rerainan:'Rerainan keluarga',lain:'Lainnya'};
+const MODE={pawukon:'Tiap 210 hari (Pawukon)',sasih:'Purnama/Tilem sasih tertentu (tahunan)',purnama:'Setiap Purnama',tilem:'Setiap Tilem',kajengkliwon:'Setiap Kajeng Kliwon',yearly:'Tahunan (tanggal Masehi)',once:'Sekali (tanggal Masehi)'};
+function occurrences(ev,a,b){
+  const r=ev.recur||{},out=[];
+  if(r.mode==='pawukon'){for(let x=a+mod(r.d-pawD(a),210);x<=b;x+=210)out.push(x)}
+  else if(r.mode==='kajengkliwon'){for(let x=a+mod(8-pawD(a),15);x<=b;x+=15)out.push(x)}
+  else if(r.mode==='sasih'||r.mode==='purnama'||r.mode==='tilem'){
+    const kind=r.mode==='tilem'?'T':r.mode==='purnama'?'P':r.kind;
+    for(const e of LUN){if(e.dn<a)continue;if(e.dn>b)break;
+      if(e.kind!==kind)continue;if(r.mode==='sasih'&&e.sasih!==r.sasih)continue;out.push(e.dn)}
+  }
+  else if(r.mode==='yearly'){const[ya]=ymd(a),[yb]=ymd(b);for(let y=ya;y<=yb;y++){const x=dnOf(y,r.m,r.day);if(x>=a&&x<=b)out.push(x)}}
+  else if(r.mode==='once'){const x=fromIso(r.date);if(x>=a&&x<=b)out.push(x)}
+  return out;
+}
+function recurText(ev){
+  const r=ev.recur||{};
+  if(r.mode==='pawukon'){const P=pawukon(EPOCH+r.d);return P.sapta+' '+P.panca+' '+P.wuku+' (tiap 210 hari)'}
+  if(r.mode==='sasih')return(r.kind==='P'?'Purnama':'Tilem')+' Sasih '+r.sasih;
+  if(r.mode==='yearly')return'Tiap '+r.day+' '+BULAN[r.m-1];
+  if(r.mode==='once')return fmtS(fromIso(r.date));
+  return MODE[r.mode]||'';
+}
+function itemsBetween(a,b,opt={}){
+  const out=[];
+  for(let x=a;x<=b;x++){for(const r of rerainan(x)){if(r.level===1&&!opt.rutin)continue;if(opt.minLevel&&r.level<opt.minLevel)continue;out.push({dn:x,title:r.name,level:r.level,kind:'adat'})}}
+  for(const ev of S.events){for(const x of occurrences(ev,a,b)){
+    let t=ev.title;if(ev.jenis==='otonan'&&ev.birth){const k=Math.round((x-fromIso(ev.birth))/210);if(k>0)t+=' (otonan ke-'+k+')'}
+    out.push({dn:x,title:t,level:2,kind:'pribadi',ev})}}
+  return out.sort((p,q)=>p.dn-q.dn||q.level-p.level);
+}
+
+/* =========================== TEMPLATE PERSIAPAN =========================== */
+const TPL={
+ galungan:{n:'Galungan',t:[[-14,'Susun anggaran & daftar belanja Galungan'],[-10,'Bersihkan merajan/sanggah & pekarangan'],[-7,'Beli/pesan bahan penjor (bambu, janur, hiasan)'],[-6,'Sugihan Jawa: pembersihan merajan & lingkungan'],[-5,'Sugihan Bali: penyucian diri'],[-3,'Penyekeban: sekeb pisang/buah, siapkan bahan tape'],[-2,'Penyajaan: buat jaja/kue'],[-1,'Penampahan: olah lauk/lawar, pasang penjor (sore)'],[0,'Sembahyang di merajan & pura (kahyangan tiga)'],[1,'Umanis Galungan: silaturahmi keluarga']],b:['Penjor','Banten & canang','Buah & jaja','Daging/lauk','Pakaian adat','Punia/dana punia']},
+ kuningan:{n:'Kuningan',t:[[-7,'Cek stok & anggaran Kuningan'],[-5,'Pemacekan Agung: haturkan segehan'],[-1,'Penampahan Kuningan: siapkan nasi kuning, tamiang, endongan, ter'],[0,'Sembahyang (sebelum tengah hari)'],[1,'Umanis Kuningan: silaturahmi']],b:['Banten Kuningan (tamiang, endongan)','Nasi kuning & lauk','Buah & jaja','Punia']},
+ nyepi:{n:'Nyepi',t:[[-14,'Bayar iuran banjar / ogoh-ogoh'],[-5,'Cek jadwal Melasti dari desa adat'],[-3,'Belanja stok makanan & kebutuhan 2 hari'],[-2,'Isi daya HP/power bank, siapkan lampu redup'],[-1,'Tawur Kesanga: banten caru/segehan, ikut pengerupukan'],[0,'Catur Brata Penyepian'],[1,'Ngembak Geni: silaturahmi / dharma santi']],b:['Iuran banjar & ogoh-ogoh','Banten caru/segehan','Stok makanan','Punia']},
+ saraswati:{n:'Saraswati',t:[[-3,'Pesan/siapkan banten Saraswati'],[-1,'Bersihkan & tata buku/lontar/alat belajar & kerja'],[0,'Haturkan banten Saraswati, sembahyang'],[1,'Banyu Pinaruh: penyucian di sumber air pagi hari']],b:['Banten Saraswati','Jaja & buah','Punia sekolah/pura']},
+ pagerwesi:{n:'Pagerwesi',t:[[-2,'Siapkan banten & canang'],[0,'Sembahyang Pagerwesi']],b:['Banten & canang','Punia']},
+ tumpek:{n:'Tumpek',t:[[-2,'Siapkan banten tumpek sesuai jenisnya'],[0,'Haturkan banten tumpek']],b:['Banten tumpek']},
+ rutin:{n:'Rerainan rutin',t:[[-1,'Siapkan canang & segehan'],[0,'Haturkan canang, sembahyang']],b:['Canang & segehan']},
+ otonan:{n:'Otonan',t:[[-10,'Konfirmasi tanggal & kabari keluarga'],[-7,'Hubungi pemangku/tukang banten bila perlu'],[-3,'Belanja bahan / pesan banten otonan'],[-1,'Siapkan banten, jaja, pakaian adat'],[0,'Upacara otonan & sembahyang']],b:['Banten otonan','Jaja & buah','Konsumsi keluarga','Punia pemangku']},
+ odalan:{n:'Odalan',t:[[-30,'Cek jadwal ngayah & iuran dari pengempon'],[-14,'Bayar iuran/punia odalan'],[-7,'Pesan/siapkan banten'],[-3,'Ngayah persiapan pura'],[-1,'Siapkan pakaian adat, canang, sesari'],[0,'Pujawali: sembahyang']],b:['Iuran/punia pura','Banten','Canang & sesari','Konsumsi ngayah','Transport']},
+ umum:{n:'Umum',t:[[-7,'Rencanakan kebutuhan & anggaran'],[-3,'Belanja/pesan kebutuhan'],[-1,'Persiapan akhir'],[0,'Pelaksanaan']],b:['Banten','Konsumsi','Punia','Lainnya']}
+};
+function guessTpl(title,ev){
+  if(ev){if(ev.tpl)return ev.tpl;if(ev.jenis==='otonan')return'otonan';if(ev.jenis==='odalan')return'odalan'}
+  const t=title.toLowerCase();
+  if(t.includes('galungan')&&!t.includes('penampahan')&&!t.includes('umanis'))return'galungan';
+  if(t.includes('kuningan')&&t.includes('hari raya'))return'kuningan';
+  if(t.includes('nyepi'))return'nyepi';
+  if(t.includes('saraswati'))return'saraswati';
+  if(t.includes('pagerwesi'))return'pagerwesi';
+  if(t.includes('tumpek'))return'tumpek';
+  if(/purnama|tilem|kajeng|anggara kasih|buda/.test(t))return'rutin';
+  return'umum';
+}
+function createPlan(title,dn,tplKey,src){
+  const k=title+'|'+dn;
+  const ex=S.plans.find(p=>p.key===k);if(ex){openPlan(ex.id);return}
+  const T=TPL[tplKey]||TPL.umum;
+  const p={id:uid(),key:k,title,dn,tpl:tplKey,src:src||'',tasks:T.t.map(([off,t])=>({id:uid(),off,t,done:false})),budget:T.b.map(i=>({id:uid(),item:i,est:0})),note:''};
+  S.plans.push(p);save();toast('Rencana persiapan dibuat');openPlan(p.id);
+}
+const planTx=p=>S.tx.filter(t=>t.planId===p.id&&t.type==='out').reduce((s,t)=>s+(+t.amt||0),0);
+const planEst=p=>p.budget.reduce((s,b)=>s+(+b.est||0),0);
+const planProg=p=>p.tasks.length?Math.round(100*p.tasks.filter(t=>t.done).length/p.tasks.length):0;
+
+/* =========================== PENGINGAT =========================== */
+function reminders(today){
+  const out=[];
+  for(const ev of S.events){
+    const rem=(ev.remind&&ev.remind.length?ev.remind:S.settings.remind);
+    const max=Math.max(0,...rem);
+    for(const x of occurrences(ev,today,today+max)){const n=x-today;if(n===0||rem.includes(n))out.push({key:'e'+ev.id+x+n,txt:ev.title+' — '+relD(n)+' ('+fmtS(x)+')',lvl:n===0?3:2})}
+  }
+  for(let x=today;x<=today+7;x++)for(const r of rerainan(x))if(r.level===3&&[0,1,3,7].includes(x-today))out.push({key:'a'+r.name+x,txt:r.name+' — '+relD(x-today)+' ('+fmtS(x)+')',lvl:x===today?3:2});
+  for(const p of S.plans){if(p.dn<today-3)continue;for(const t of p.tasks){if(t.done)continue;const due=p.dn+t.off;if(due<=today)out.push({key:'t'+t.id,txt:(due<today?'⚠ Terlambat: ':'Tugas: ')+t.t+' — '+p.title,lvl:due<today?3:2,plan:p.id})}}
+  return out;
+}
+function checkNotif(){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const td=todayDn();
+  for(const r of reminders(td)){const k=td+'|'+r.key;if(S.notified[k])continue;try{new Notification('Kalender Bali',{body:r.txt})}catch(e){}S.notified[k]=1}
+  for(const k of Object.keys(S.notified))if(+k.split('|')[0]<td-30)delete S.notified[k];
+  save();
+}
+
+/* =========================== IKON & HERO =========================== */
+const IC={
+ cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="15" r=".6" fill="currentColor"/><circle cx="12" cy="15" r=".6" fill="currentColor"/><circle cx="16" cy="15" r=".6" fill="currentColor"/>',
+ agenda:'<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><circle cx="5" cy="6.5" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17.5" r="1.3"/>',
+ fam:'<circle cx="9" cy="8" r="3.3"/><path d="M2.8 20c.8-3.4 3.3-5.4 6.2-5.4s5.4 2 6.2 5.4"/><circle cx="17.2" cy="9" r="2.4"/><path d="M16.6 14.4c2.5.1 4.2 1.9 4.8 4.8"/>',
+ prep:'<rect x="4.5" y="4" width="15" height="17" rx="3"/><path d="M9 4V2.8h6V4M8.5 12.5l2.3 2.3 4.7-4.8"/>',
+ wallet:'<path d="M19 7.5V6a2 2 0 0 0-2-2H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H19a2 2 0 0 0 2-2v-8.5a2 2 0 0 0-2-2H5.5A2.5 2.5 0 0 1 3 5"/><circle cx="16.5" cy="13.8" r="1.2" fill="currentColor"/>',
+ more:'<rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><circle cx="17" cy="17" r="3.5"/>',
+ flower:'<circle cx="12" cy="12" r="2.4"/><path d="M12 3.5c2.2 2 2.2 4.6 0 6.1-2.2-1.5-2.2-4.1 0-6.1zM12 14.4c2.2 1.5 2.2 4.1 0 6.1-2.2-2-2.2-4.6 0-6.1zM3.5 12c2-2.2 4.6-2.2 6.1 0-1.5 2.2-4.1 2.2-6.1 0zM14.4 12c1.5-2.2 4.1-2.2 6.1 0-2 2.2-4.6 2.2-6.1 0z"/>',
+ moon:'<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10z"/>',
+ full:'<circle cx="12" cy="12" r="7.5"/><circle cx="10" cy="10" r="1.3"/><circle cx="14.5" cy="14" r="1"/>',
+ leaf:'<path d="M5 19.5C5 11 10 5.5 19.5 4.5 18.5 14 13 19.5 5 19.5z"/><path d="M5 19.5l7.5-7.5"/>',
+ plus:'<path d="M12 5.5v13M5.5 12h13"/>',
+ today:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v4.5h-4.5"/>',
+ bell:'<path d="M6 16.5v-5.5a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ gate:'<path d="M3 21h6.5V10L8 8.5V6L6.3 4.3 4.5 6v2.5L3 10zM21 21h-6.5V10L16 8.5V6l1.7-1.7L19.5 6v2.5L21 10z"/><path d="M9.5 21v-2.5h5V21"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>',
+ alert:'<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||''}</svg>`;
+/* Siluet candi bentar (gapura terbelah) + tembok penyengker + meru */
+const GATE_SVG=(()=>{
+  const L=[[34,120],[34,108],[38,108],[38,98],[42,98],[42,89],[45,89],[45,80],[49,80],[49,70],[52,70],[52,61],[56,61],[56,51],[59,51],[59,42],[63,42],[63,33],[66,33],[66,25],[70,25],[70,17],[74,17],[76,9],[78,4],[80,9],[84,9],[84,120]];
+  const p=a=>'M'+a.map(q=>q.join(',')).join('L')+'Z';
+  const R=L.map(([x,y])=>[200-x,y]);
+  const meru=[[214,120],[214,92],[206,92],[218,80],[212,80],[222,69],[217,69],[225,59],[221,59],[228,50],[230,40],[232,50],[239,59],[235,59],[243,69],[238,69],[248,80],[242,80],[254,92],[246,92],[246,120]];
+  return`<svg class="gate" viewBox="0 0 260 120" aria-hidden="true"><path fill="#fff" opacity=".55" d="${p(meru)}"/><path fill="#fff" d="${p(L)} ${p(R)} M0,120L0,96L4,92L30,92L34,96L34,120Z M166,120L166,96L170,92L200,92L204,96L204,120Z M84,120L84,113L90,113L90,107L110,107L110,113L116,113L116,120Z"/></svg>`;
+})();
+function heroHtml(o){
+  return`<section class="hero ${o.sm?'sm':''}">${GATE_SVG}<i class="blob"></i>
+  ${o.round?`<button class="round" data-act="${o.round==='back'?'goLain':o.round}" aria-label="${o.round==='back'?'Kembali':'Kembali ke hari ini'}">${o.round==='back'?'<b style="font-size:22px;line-height:1">‹</b>':svg('today')}</button>`:''}
+  <div class="date">${o.date||fmtD(todayDn())}</div>${o.hi?`<div class="hi">${o.hi}</div>`:''}
+  <h1>${o.title}</h1>${o.meta?`<div class="meta">${o.meta}</div>`:''}
+  ${o.cta?`<button class="cta" data-act="${o.act}">${svg('plus')}${o.cta}</button>`:''}</section>`;
+}
+const LV=['','Rutin','Rerainan','Hari raya'];
+function itemIcon(i){if(i.kind==='pribadi')return i.ev.jenis==='odalan'?'gate':i.ev.jenis==='otonan'?'fam':'flower';
+  if(/^Purnama/.test(i.title))return'full';if(/^Tilem/.test(i.title))return'moon';return i.level===1?'leaf':'flower'}
+function itemTile(i,t){
+  const c=i.kind==='pribadi'?'p':String(i.level),P=pawukon(i.dn),n=i.dn-t;
+  return`<div class="tile"><div class="ic c${c}">${svg(itemIcon(i))}</div><div class="bd"><div class="tt">${esc(i.title)}</div>
+  <div class="mt"><span class="pill p${c}">${i.kind==='pribadi'?'Keluarga':LV[i.level]}</span><span class="${n<=1?'hot':''}">${n===0?'Hari ini':n===1?'Besok':fmtS(i.dn)}</span><span class="dim">${P.sapta} ${P.panca} ${P.wuku}</span></div></div>
+  <button class="circ" data-act="plan" data-t="${esc(i.title)}" data-dn="${i.dn}" ${i.ev?`data-ev="${i.ev.id}"`:''} aria-label="Buat persiapan">${svg('plus')}</button></div>`;
+}
+
+/* =========================== VIEW STATE =========================== */
+let V={view:'kalender',y:0,m:0,sel:0,agRange:60,agRutin:false,txMonth:''};
+(function(){const t=todayDn(),[y,m]=ymd(t);V.y=y;V.m=m;V.sel=t;V.txMonth=y+'-'+pad(m)})();
+const NAV=[['kalender','cal','Kalender'],['agenda','agenda','Agenda'],['acara','fam','Keluarga'],['persiapan','prep','Persiapan'],['lainnya','more','Lainnya']];
+function header(){}
+function render(){
+  const t=todayDn(),nr=reminders(t).length;
+  document.getElementById('nav').innerHTML=NAV.map(([v,ic,l])=>`<button data-view="${v}" class="${V.view===v||(v==='lainnya'&&['dana','panduan','haribaik','watak'].includes(V.view))?'on':''}" aria-label="${l}">${svg(ic)}<span>${l}</span>${v==='agenda'&&nr?`<i class="badge">${nr>99?'99+':nr}</i>`:''}</button>`).join('');
+  const f={kalender:vKalender,agenda:vAgenda,acara:vAcara,persiapan:vPersiapan,dana:vDana,lainnya:vLainnya,panduan:vPanduan,haribaik:vHariBaik,watak:vWatak}[V.view];
+  document.getElementById('app').innerHTML=f();
+  window.scrollTo(0,0);
+}
+function bannerHtml(){
+  const r=reminders(todayDn());if(!r.length)return'';
+  return`<div class="sec">Pengingat · ${r.length}</div>`+r.slice(0,5).map(x=>`<div class="tile" ${x.plan?`data-act="openPlan" data-id="${x.plan}" style="cursor:pointer"`:''}><div class="ic ${x.lvl===3?'c3':'c2'}">${svg(x.lvl===3&&x.plan?'alert':'bell')}</div><div class="bd"><div class="tt wrap">${esc(x.txt)}</div></div></div>`).join('')+(r.length>5?`<div class="dim" style="margin:-2px 6px 8px">+${r.length-5} pengingat lain di tab Persiapan & Agenda</div>`:'');
+}
+
+/* ---------- Kalender ---------- */
+function vKalender(){
+  const first=dnOf(V.y,V.m,1),last=dnOf(V.m===12?V.y+1:V.y,V.m===12?1:V.m+1,1)-1;
+  const start=first-dow(first),end=last+(6-dow(last)),td=todayDn();
+  let g=HARI.map((h,i)=>`<div class="h ${i?'':'sun'}">${h.slice(0,3)}</div>`).join('');
+  for(let x=start;x<=end;x++){
+    if(dow(x)===0)g+=`<div class="wk ${x===start?'first':''}">Wuku ${pawukon(x).wuku}</div>`;
+    const P=pawukon(x),rr=rerainan(x),pe=S.events.some(ev=>occurrences(ev,x,x).length),e=LUNMAP.get(x);
+    const lv=Math.max(0,...rr.filter(r=>!r.moon).map(r=>r.level));
+    const cls=['cell'];if(x<first||x>last)cls.push('out');if(x===td)cls.push('today');if(x===V.sel)cls.push('sel');if(dow(x)===0)cls.push('sun');
+    g+=`<div class="${cls.join(' ')}" data-act="sel" data-dn="${x}">${e?`<span class="moon ${e.kind}"></span>`:''}<span class="n">${ymd(x)[2]}</span><span class="pc">${P.panca}</span><span class="mk">${lv?`<i class="dot d${lv}"></i>`:''}${pe?'<i class="dot dp"></i>':''}</span></div>`;
+  }
+  const P=pawukon(td),L=lunarInfo(td),nr=reminders(td).length,wk=itemsBetween(td,td+6).filter(i=>i.level>=2||i.kind==='pribadi').length;
+  return heroHtml({hi:'Om Swastyastu',title:'Kalender Bali',meta:`<b>${P.sapta} ${P.panca} ${P.wuku}</b>${L?' · '+(L.label||L.phase+' '+L.num)+(L.sasih?' · '+L.sasih:''):''} · Saka ${sakaYear(td)}<br>${nr} pengingat · ${wk} rahinan & acara minggu ini`,cta:'Acara baru',act:'newEv',round:'today'})
+  +bannerHtml()+`<div class="sec">Kalender</div><div class="card cal"><div class="calhead"><button class="nbtn" data-act="mon" data-d="-1" aria-label="Bulan sebelumnya">‹</button><div class="ttl">${BULAN[V.m-1]} ${V.y}</div><button class="nbtn" data-act="mon" data-d="1" aria-label="Bulan berikutnya">›</button></div>
+  <div class="grid">${g}</div>
+  <div class="legend"><span><i class="moon P"></i>Purnama</span><span><i class="moon T"></i>Tilem</span><span><i class="dot d3"></i>Hari raya</span><span><i class="dot d2"></i>Rerainan</span><span><i class="dot d1"></i>Rutin</span><span><i class="dot dp"></i>Keluarga</span></div></div>`+detailHtml(V.sel);
+}
+function detailHtml(dn){
+  const P=pawukon(dn),L=lunarInfo(dn),rr=rerainan(dn),own=itemsBetween(dn,dn).filter(i=>i.kind==='pribadi');
+  const lun=L?(L.label?L.label:L.phase+' '+L.num)+(L.sasih?' · Sasih '+L.sasih:'')+(L.approx?' (perkiraan ±1 hari)':''):'—';
+  const items=[...rr.map(r=>({dn,title:r.name,level:r.level,kind:'adat'})),...own];
+  return`<div class="sec">Detail hari</div><div class="card"><div class="dhead"><div class="dbig">${ymd(dn)[2]}</div><div><div class="dname">${HARI[dow(dn)]}, ${BULAN[ymd(dn)[1]-1]} ${ymd(dn)[0]}</div><div class="dwuku">${P.sapta} ${P.panca} ${P.wuku}</div></div></div>
+  <div class="chiprow"><span class="pill pt">${lun}</span><span class="pill pg">Saka ${sakaYear(dn)}</span><span class="pill pg">Urip ${P.urip}</span><span class="pill pg">Hari ke-${P.d+1}/210</span></div>
+  ${items.length?items.map(i=>itemTile(i,todayDn())).join(''):'<div class="dim" style="margin:8px 0">Tidak ada rerainan tercatat.</div>'}
+  <div class="row" style="margin-top:6px"><button class="btn p" data-act="newEv" data-dn="${dn}">${svg('plus')}Acara di hari ini</button><button class="btn" data-act="newTx" data-dn="${dn}">${svg('wallet')}Catat transaksi</button></div>
+  ${dewasaHtml(dn)}
+  <div class="ww">${[['Eka',P.eka],['Dwi',P.dwi],['Tri',P.tri],['Catur',P.catur],['Panca',P.panca],['Sad',P.sad],['Sapta',P.sapta],['Asta',P.asta],['Sanga',P.sanga],['Dasa',P.dasa]].map(([a,b])=>`<div><small>${a} Wara</small><b>${b}</b></div>`).join('')}</div>
+  </div>`;
+}
+
+/* ---------- Agenda ---------- */
+function vAgenda(){
+  const t=todayDn(),its=itemsBetween(t,t+V.agRange,{rutin:V.agRutin});
+  const grp=[['Hari ini',0,0],['7 hari ke depan',1,7],['30 hari ke depan',8,30],['Selanjutnya',31,99999]];
+  let h='';
+  for(const[n,a,b]of grp){const arr=its.filter(i=>i.dn-t>=a&&i.dn-t<=b);if(arr.length)h+=`<div class="sec">${n} · ${arr.length}</div>`+arr.map(i=>itemTile(i,t)).join('')}
+  return heroHtml({sm:1,title:'Agenda Rahinan',meta:`${its.length} rahinan & acara dalam ${V.agRange} hari`})
+  +`<div class="chips">${[30,60,90,210,365].map(n=>`<button class="chip ${V.agRange===n?'on':''}" data-act="agR" data-n="${n}">${n} hari</button>`).join('')}<button class="chip ${V.agRutin?'on':''}" data-act="agRut">Rutin</button></div>`
+  +bannerHtml()+(h||'<div class="card dim">Tidak ada agenda.</div>')+`<div class="dim" style="margin:6px">Tombol + membuat rencana persiapan (tugas & anggaran).</div>`;
+}
+
+/* ---------- Acara keluarga ---------- */
+function vAcara(){
+  const t=todayDn();let h='';
+  for(const j of Object.keys(JENIS)){
+    const evs=S.events.filter(e=>e.jenis===j);if(!evs.length)continue;
+    h+=`<div class="sec">${JENIS[j]} · ${evs.length}</div>`+evs.map(ev=>{const nx=occurrences(ev,t,t+800)[0];
+      const ic=j==='odalan'?'gate':j==='otonan'?'fam':j==='rerainan'?'flower':'clock';
+      return`<div class="tile"><div class="ic cp" data-act="editEv" data-id="${ev.id}">${svg(ic)}</div><div class="bd" data-act="editEv" data-id="${ev.id}" style="cursor:pointer"><div class="tt">${esc(ev.title)}${ev.sub?` <span class="dim">· ${esc(ev.sub)}</span>`:''}</div>
+      <div class="mt"><span class="pill pp">${esc(recurText(ev))}</span>${j==='otonan'&&ev.birth?`<span class="pill p3" data-act="wtPick" data-b="${ev.birth}" style="cursor:pointer">Lihat watak ›</span>`:''}</div><div class="mt">${nx!=null?`<span class="${nx-t<=7?'hot':''}">Berikutnya ${fmtS(nx)} · ${relD(nx-t)}</span>`:'—'}</div></div>
+      ${nx!=null?`<button class="circ" data-act="plan" data-t="${esc(ev.title)}" data-dn="${nx}" data-ev="${ev.id}" aria-label="Buat persiapan">${svg('plus')}</button>`:''}</div>`}).join('');
+  }
+  return heroHtml({sm:1,title:'Otonan & Odalan',meta:'Catat sekali — jadwal 210 hari, sasih, atau tahunan dihitung otomatis.',cta:'Tambah acara',act:'newEv'})
+  +(h||`<div class="card"><b>Belum ada acara keluarga.</b><div class="dim">Mulai dari otonan anggota keluarga (cukup tanggal lahir) dan odalan merajan/pura.</div></div>`);
+}
+
+function evForm(ev,presetDn){
+  const e=ev||{jenis:'otonan',title:'',sub:'',recur:{mode:'pawukon',d:presetDn!=null?pawD(presetDn):0},remind:S.settings.remind,note:'',birth:presetDn!=null?iso(presetDn):''};
+  const r=e.recur;
+  openModal(`<h2>${ev?'Ubah':'Tambah'} acara</h2>
+  <label>Jenis</label><select id="f_jenis">${Object.entries(JENIS).map(([k,v])=>`<option value="${k}" ${e.jenis===k?'selected':''}>${v}</option>`).join('')}</select>
+  <label>Judul</label><input id="f_title" value="${esc(e.title)}" placeholder="mis. Otonan Komang / Odalan Pura Dalem">
+  <label>Nama orang / pura (opsional)</label><input id="f_sub" value="${esc(e.sub)}">
+  <label>Pola ulang</label><select id="f_mode" onchange="evModeUI()">${Object.entries(MODE).map(([k,v])=>`<option value="${k}" ${r.mode===k?'selected':''}>${v}</option>`).join('')}</select>
+  <div id="f_paw"><label>Tanggal acuan (tanggal lahir / odalan terakhir)</label><input type="date" id="f_ref" value="${esc(e.birth||'')}" oninput="evPrev(1)">
+   <div class="muted">atau pilih langsung wewaran:</div><div class="row"><select id="f_wuku" style="flex:1" onchange="evPrev(0)">${WUKU.map((w,i)=>`<option value="${i}" ${r.mode==='pawukon'&&Math.floor(r.d/7)===i?'selected':''}>${w}</option>`).join('')}</select><select id="f_sapta" style="flex:1" onchange="evPrev(0)">${SAPTA.map((w,i)=>`<option value="${i}" ${r.mode==='pawukon'&&r.d%7===i?'selected':''}>${w}</option>`).join('')}</select></div><div class="preview" id="f_prev"></div></div>
+  <div id="f_sas"><div class="row"><select id="f_kind" style="flex:1"><option value="P" ${r.kind==='P'?'selected':''}>Purnama</option><option value="T" ${r.kind==='T'?'selected':''}>Tilem</option></select><select id="f_sasih" style="flex:1">${SASIH.map(s=>`<option ${r.sasih===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="muted">Jadwal sasih akurat untuk 2025–2028.</div></div>
+  <div id="f_dt"><label>Tanggal</label><input type="date" id="f_date" value="${r.mode==='once'?r.date:r.mode==='yearly'?(ymd(todayDn())[0]+'-'+pad(r.m)+'-'+pad(r.day)):(presetDn!=null?iso(presetDn):'')}"></div>
+  <label>Ingatkan H-berapa saja (pisahkan koma)</label><input id="f_rem" value="${esc((e.remind||[]).join(', '))}">
+  <label>Template persiapan</label><select id="f_tpl"><option value="">(otomatis)</option>${Object.entries(TPL).map(([k,v])=>`<option value="${k}" ${e.tpl===k?'selected':''}>${v.n}</option>`).join('')}</select>
+  <label>Catatan</label><textarea id="f_note" rows="2">${esc(e.note)}</textarea>
+  <div class="row" style="margin-top:12px">${ev?`<button class="btn d" data-act="delEv" data-id="${ev.id}">Hapus</button>`:''}<span class="sp"></span><button class="btn" data-act="close">Batal</button><button class="btn p" data-act="saveEv" data-id="${ev?ev.id:''}">Simpan</button></div>`);
+  evModeUI();evPrev(e.birth?1:0);
+}
+function evModeUI(){const m=document.getElementById('f_mode').value;
+  document.getElementById('f_paw').style.display=m==='pawukon'?'':'none';
+  document.getElementById('f_sas').style.display=m==='sasih'?'':'none';
+  document.getElementById('f_dt').style.display=(m==='yearly'||m==='once')?'':'none';}
+function evPrev(fromDate){
+  let d;const ref=document.getElementById('f_ref').value;
+  if(fromDate&&ref){d=pawD(fromIso(ref));document.getElementById('f_wuku').value=Math.floor(d/7);document.getElementById('f_sapta').value=d%7}
+  else d=(+document.getElementById('f_wuku').value)*7+(+document.getElementById('f_sapta').value);
+  const P=pawukon(EPOCH+d),t=todayDn(),nx=t+mod(d-pawD(t),210);
+  document.getElementById('f_prev').innerHTML=`<b>${P.sapta} ${P.panca} ${P.wuku}</b> · berikutnya ${fmtD(nx)} (${relD(nx-t)})`;
+}
+function saveEv(id){
+  const g=k=>document.getElementById(k).value;const mode=g('f_mode');
+  const title=g('f_title').trim();if(!title){toast('Judul wajib diisi');return}
+  let recur={mode};
+  if(mode==='pawukon')recur.d=(+g('f_wuku'))*7+(+g('f_sapta'));
+  if(mode==='sasih'){recur.kind=g('f_kind');recur.sasih=g('f_sasih')}
+  if(mode==='yearly'||mode==='once'){const dt=g('f_date');if(!dt){toast('Isi tanggal');return}if(mode==='once')recur.date=dt;else{const[,m,d]=dt.split('-').map(Number);recur.m=m;recur.day=d}}
+  const remind=g('f_rem').split(/[,\s]+/).map(Number).filter(n=>!isNaN(n)&&n>=0&&n<=90);
+  const o={id:id||uid(),jenis:g('f_jenis'),title,sub:g('f_sub').trim(),recur,remind,tpl:g('f_tpl'),note:g('f_note').trim(),birth:mode==='pawukon'?g('f_ref'):''};
+  const i=S.events.findIndex(e=>e.id===id);if(i>=0)S.events[i]=o;else S.events.push(o);
+  save();closeModal();toast('Tersimpan');render();
+}
+
+const PANDUAN_HTML="<details class=\"gd\" open><summary>1. Mulai cepat</summary><div class=\"gb\"><ol><li>Buka tab <b>Lainnya \u2192 Data &amp; sinkron</b>, isi <b>Nama perangkat</b> (mis. <i>HP Gus</i>).</li><li>Buka tab <b>Keluarga \u2192 Tambah acara</b>, catat otonan setiap anggota keluarga (cukup tanggal lahir).</li><li>Catat odalan merajan, pura desa, dan pura lain yang Anda ikuti.</li><li>Buka tab <b>Persiapan</b>, tekan <b>+</b> pada hari raya terdekat untuk membuat daftar tugas dan anggaran.</li><li>Buka <b>Lainnya \u2192 Pengingat di HP \u2192 Ekspor .ics</b> agar pengingat masuk ke kalender HP.</li><li>Lakukan <b>Unduh backup</b> atau <b>Bagikan data</b> secara rutin, minimal sebulan sekali.</li></ol></div></details><details class=\"gd\"><summary>2. Instal sebagai aplikasi (PWA)</summary><div class=\"gb\"><ul><li><b>Syarat:</b> aplikasi harus dibuka dari alamat <b>https</b>. File HTML yang dibuka langsung dari HP tetap bisa dipakai offline, tetapi tidak bisa diinstal.</li><li><b>Hosting gratis:</b> Cloudflare Pages \u2192 <i>Create</i> \u2192 <i>Upload assets</i> \u2192 seret seluruh isi folder paket \u2192 <i>Deploy</i>. Alternatif: Netlify Drop atau GitHub Pages.</li><li><b>Android (Chrome):</b> buka alamat https \u2192 menu <b>\u22ee \u2192 Instal aplikasi</b>, atau tombol <b>Instal</b> di tab Lainnya.</li><li><b>iPhone (Safari):</b> buka alamat https \u2192 tombol <b>Bagikan</b> \u2192 <b>Tambahkan ke Layar Utama</b>.</li><li><b>Memperbarui aplikasi:</b> unggah ulang file baru ke hosting, lalu tutup dan buka aplikasi dua kali. Pengembang wajib menaikkan nama cache di <code>sw.js</code> (mis. <code>kalbali-v5</code>).</li></ul></div></details><details class=\"gd\"><summary>3. Membaca kalender</summary><div class=\"gb\"><ul><li><b>Baris minggu</b> selalu mulai hari Minggu (Redite). Label <b>WUKU</b> di atas baris menunjukkan wuku minggu itu.</li><li><b>Angka besar</b> = tanggal Masehi. <b>Teks kecil</b> = pancawara (Umanis, Paing, Pon, Wage, Kliwon).</li><li><b>Bulatan kuning</b> di pojok = Purnama. <b>Bulatan hitam</b> = Tilem.</li><li><b>Titik di bawah tanggal:</b> koral = hari raya, kuning = rerainan, hijau sage = rutin (Kajeng Kliwon, Anggara Kasih, Buda Kliwon/Cemeng), teal = acara keluarga.</li><li><b>Latar koral muda</b> = hari ini. <b>Latar teal</b> = tanggal yang sedang dipilih.</li><li><b>Ketuk tanggal</b> untuk melihat detail: sapta\u2013panca\u2013wuku, penanggal/pangelong, sasih, tahun Saka, urip, eka sampai dasa wara, serta daftar rerainan dan acara hari itu.</li><li>Tombol <b>\u2039 \u203a</b> pindah bulan. Tombol bulat di kartu oranye kembali ke hari ini.</li></ul></div></details><details class=\"gd\"><summary>4. Mencatat otonan, odalan, dan acara</summary><div class=\"gb\"><p>Buka <b>Keluarga \u2192 Tambah acara</b>, lalu isi jenis, judul, dan pola ulang.</p><div class=\"gtw\"><table class=\"gt\"><tr><th>Pola ulang</th><th>Contoh</th><th>Cara isi</th></tr><tr><td>Tiap 210 hari (Pawukon)</td><td>Otonan, odalan berdasarkan wuku</td><td>Isi tanggal lahir/odalan terakhir, <b>atau</b> pilih wuku + saptawara</td></tr><tr><td>Purnama/Tilem sasih tertentu</td><td>Odalan Purnama Kapat</td><td>Pilih Purnama/Tilem dan sasih</td></tr><tr><td>Setiap Purnama / Tilem / Kajeng Kliwon</td><td>Banten rutin keluarga</td><td>Pilih polanya saja</td></tr><tr><td>Tahunan (Masehi)</td><td>Ulang tahun pernikahan</td><td>Pilih tanggal</td></tr><tr><td>Sekali</td><td>Metatah, pawiwahan</td><td>Pilih tanggal</td></tr></table></div><ul><li><b>Ingatkan H-berapa:</b> tulis angka dipisah koma, mis. <code>7, 3, 1</code>. Angka <code>0</code> = pada hari H.</li><li><b>Template persiapan:</b> biarkan <i>otomatis</i> atau pilih template (Otonan, Odalan, Galungan, dll.).</li><li>Ketuk kartu acara untuk <b>mengubah</b> atau <b>menghapus</b>. Tombol <b>+</b> di kartu membuat rencana persiapan untuk jadwal berikutnya.</li><li>Otonan yang dicatat dari tanggal lahir otomatis menampilkan <b>otonan ke-n</b>.</li></ul></div></details><details class=\"gd\"><summary>5. Pengingat</summary><div class=\"gb\"><ul><li><b>Di dalam aplikasi:</b> daftar <i>Pengingat</i> muncul di Kalender dan Agenda; angka merah di menu Agenda menunjukkan jumlahnya. Isinya: acara keluarga sesuai H-n, hari raya (H-7, H-3, H-1, H), dan tugas persiapan yang jatuh tempo atau terlambat.</li><li><b>Notifikasi browser:</b> Lainnya \u2192 <i>Notifikasi browser</i> \u2192 izinkan. Notifikasi hanya muncul saat aplikasi sedang terbuka.</li><li><b>Paling andal \u2014 ekspor .ics:</b> Lainnya \u2192 <i>Ekspor .ics (12 bulan)</i>. File berisi acara keluarga, hari raya (opsional), dan tugas persiapan, lengkap dengan alarm.<ul><li>Android: buka file .ics \u2192 pilih aplikasi Kalender. Untuk Google Calendar: buka calendar.google.com di browser \u2192 <i>Setelan \u2192 Impor &amp; ekspor \u2192 Impor</i>.</li><li>iPhone: buka file .ics \u2192 <i>Tambahkan semua</i>.</li><li>Ulangi ekspor setiap menambah acara baru. Impor ulang bisa membuat duplikat; hapus kalender lama bila perlu.</li></ul></li></ul></div></details><details class=\"gd\"><summary>6. Persiapan upacara</summary><div class=\"gb\"><ul><li>Tekan <b>+</b> pada hari raya atau acara (di Kalender, Agenda, Keluarga, atau Persiapan) untuk membuat <b>rencana persiapan</b>.</li><li>Rencana berisi <b>tugas H-n</b> sesuai template dan <b>pos anggaran</b>. Semua bisa ditambah, diubah, atau dihapus.</li><li>Centang tugas yang selesai. Tugas lewat tanggal yang belum dicentang ditandai <b>terlambat</b>.</li><li>Isi angka <b>Rencana (Rp)</b> di setiap pos anggaran. Tekan <b>Catat pengeluaran</b> untuk mencatat realisasi yang langsung tertaut ke rencana.</li><li><b>Rencana bebas</b> (tombol di kartu oranye Persiapan) untuk acara di luar kalender: ngaben, metatah, pawiwahan, dll.</li><li>Template bersifat umum. Sesuaikan dengan desa, kala, patra dan tradisi keluarga.</li></ul></div></details><details class=\"gd\"><summary>7. Dana upacara</summary><div class=\"gb\"><p>Buka <b>Lainnya \u2192 Dana Upacara</b>.</p><ul><li><b>Catat transaksi:</b> pilih pengeluaran/pemasukan, tanggal, jumlah, kategori, dan (opsional) rencana terkait.</li><li><b>Saldo dana</b> = total pemasukan \u2212 total pengeluaran yang dicatat.</li><li><b>Sisa kebutuhan 120 hari</b> = total anggaran rencana mendatang \u2212 realisasinya.</li><li>Aplikasi menghitung <b>berapa yang perlu disisihkan per minggu</b> agar semua rencana terdanai tepat waktu.</li><li>Ganti bulan di kotak bulan untuk melihat transaksi dan grafik per kategori. Ketuk transaksi untuk mengubah atau menghapus.</li></ul></div></details><details class=\"gd\"><summary>8. Rencana waktu kerja</summary><div class=\"gb\"><ul><li>Lainnya \u2192 <i>Rencana waktu kerja</i> menampilkan 12 minggu ke depan dengan label <b>Ringan / Sedang / Padat adat</b>.</li><li>Gunakan untuk menghindari tenggat kerja, perjalanan dinas, atau rapat penting di minggu <i>Padat</i>, dan untuk mengajukan cuti lebih awal.</li></ul></div></details><details class=\"gd\"><summary>9. Pengaturan</summary><div class=\"gb\"><div class=\"gtw\"><table class=\"gt\"><tr><th>Pengaturan</th><th>Lokasi</th><th>Fungsi</th></tr><tr><td>Nama perangkat</td><td>Lainnya \u2192 Data &amp; sinkron</td><td>Penanda asal data saat berbagi</td></tr><tr><td>Pengingat default</td><td>Lainnya \u2192 Pengingat di HP</td><td>H-n bawaan untuk acara baru</td></tr><tr><td>Notifikasi browser</td><td>Lainnya \u2192 Pengingat di HP</td><td>Izin notifikasi saat aplikasi terbuka</td></tr><tr><td>Sertakan hari raya di .ics</td><td>Lainnya \u2192 Pengingat di HP</td><td>Hari raya ikut diekspor ke kalender HP</td></tr><tr><td>Rentang &amp; rutin di Agenda</td><td>Tab Agenda (tombol pil)</td><td>30\u2013365 hari; tampilkan/sembunyikan rerainan rutin</td></tr></table></div></div></details><details class=\"gd\"><summary>10. Ekspor &amp; impor data</summary><div class=\"gb\"><div class=\"gtw\"><table class=\"gt\"><tr><th>Tombol</th><th>Hasil</th><th>Kapan dipakai</th></tr><tr><td><b>Bagikan data</b></td><td>File .json lewat WhatsApp/Drive</td><td>Sinkron dengan HP anggota keluarga</td></tr><tr><td><b>Gabungkan data</b></td><td>Menggabungkan file .json ke data HP ini</td><td>Menerima data dari HP lain</td></tr><tr><td><b>Unduh backup</b></td><td>File .json di HP</td><td>Cadangan rutin</td></tr><tr><td><b>Ganti semua\u2026</b></td><td>Menimpa seluruh data HP ini</td><td>Hanya untuk pindah HP / pemulihan total</td></tr><tr><td><b>Ekspor .ics</b></td><td>File kalender dengan alarm</td><td>Pengingat di aplikasi Kalender HP</td></tr><tr><td><b>Ekspor CSV</b> (di Dana)</td><td>Tabel transaksi</td><td>Diolah di Excel/Google Sheets</td></tr></table></div><p><b>Sinkron keluarga (dua HP):</b></p><ol><li>HP A: <i>Bagikan data</i> \u2192 kirim ke HP B.</li><li>HP B: simpan file \u2192 <i>Gabungkan data</i> \u2192 cek ringkasan \u2192 <i>Gabungkan</i>.</li><li>HP B: <i>Bagikan data</i> \u2192 kirim ke HP A \u2192 HP A <i>Gabungkan data</i>.</li></ol><p><b>Aturan gabung:</b> item baru ditambahkan; item yang diubah di dua HP memakai versi <b>terakhir diubah</b>; item yang dihapus ikut terhapus dan tidak muncul lagi; menggabungkan file yang sama dua kali tidak membuat data dobel. Rencana persiapan digabung <b>per rencana</b> \u2014 untuk satu rencana, sebaiknya satu orang yang mengurus.</p><p><b>Pindah HP:</b> di HP lama <i>Unduh backup</i> \u2192 pindahkan file \u2192 di HP baru <i>Ganti semua\u2026</i> (atau <i>Gabungkan data</i> bila HP baru sudah berisi data).</p></div></details><details class=\"gd\"><summary>11. Dewasa, ingkel, hari baik &amp; watak</summary><div class=\"gb\"><ul><li><b>Detail hari</b> (ketuk tanggal) kini menampilkan <b>Ingkel</b>, <b>Jejepan</b>, <b>Pancasuda</b>, dan <b>Ala ayuning dewasa</b> hari itu.<ul><li>Titik <b>hijau</b> = dewasa baik, <b>koral</b> = perlu dihindari, <b>kuning</b> = campuran (baik untuk satu hal, buruk untuk hal lain).</li><li>Ringkasan <i>Cenderung baik untuk</i> dan <i>Hindari</i> disusun otomatis dari daftar dewasa.</li></ul></li><li><b>Ingkel</b> berganti setiap wuku: Wong (manusia), Sato (hewan berkaki empat), Mina (ikan), Manuk (unggas), Taru (pohon), Buku (tumbuhan beruas). Pada minggu ingkel tertentu, hindari memulai kegiatan yang berkaitan dengan unsur itu.</li><li><b>Cari hari baik</b> (Lainnya \u2192 Cari hari baik): pilih kegiatan dan rentang waktu. Yang tampil hanya hari dengan minimal satu dewasa baik untuk kegiatan itu <b>dan</b> tanpa dewasa yang perlu dihindari. Tekan <b>+</b> untuk langsung membuat rencana persiapan.<ul><li>Tombol <b>Alternatif</b> menampilkan hari yang punya dewasa baik tetapi juga satu dewasa yang bertentangan.</li><li>Untuk <b>pawiwahan</b>, hari yang memenuhi syarat memang jarang (beberapa kali setahun). Dewasa pernikahan umumnya ditetapkan bersama sulinggih.</li></ul></li><li><b>Oton &amp; Watak</b> (Lainnya \u2192 Oton &amp; Watak, atau tombol <i>Lihat watak</i> di kartu otonan): masukkan tanggal lahir untuk melihat oton (saptawara\u2013pancawara\u2013wuku), urip, pancasuda, ingkel, jejepan, tiga otonan berikutnya, ringkasan watak (saptawara, pancawara, triwara, wuku, pancasuda, <b>lintang</b>), serta <b>dewa penguasa</b> saptawara &amp; pancawara menurut lontar. Kelahiran Tumpek Wayang diberi catatan upacara Sapuh Leger.<ul><li>Bagian tenung penyakit dan caru dari lontar sengaja tidak ditampilkan; untuk bayuh oton mohon petunjuk sulinggih/balian.</li></ul></li><li><b>Batasan:</b> aplikasi memuat 104 dewasa utama (dari \u00b1200 dewasa di Wariga). Hasilnya acuan umum; untuk pawiwahan, ngaben, melaspas, dan upacara besar lain tetap konsultasikan dewasa ayu ke sulinggih/pemangku. Watak bersifat tradisional, untuk refleksi \u2014 bukan penilaian pasti atas seseorang.</li></ul></div></details><details class=\"gd\"><summary>12. Tanya jawab</summary><div class=\"gb\"><ul><li><b>Data hilang setelah membersihkan browser?</b> Data tersimpan di browser HP. Pulihkan dari file backup terakhir. Karena itu backup rutin itu wajib.</li><li><b>Data di versi HTML tidak muncul di aplikasi yang diinstal?</b> Keduanya penyimpanan terpisah. Unduh backup dari versi HTML, lalu <i>Gabungkan data</i> di aplikasi.</li><li><b>Tanggal purnama/sasih berbeda dengan desa?</b> Aplikasi memakai data rujukan untuk 2025\u20132028 (lihat <i>Sumber &amp; referensi</i>). Ikuti ketetapan desa adat bila berbeda.</li><li><b>Tahun 2029 ke atas tertulis \"perkiraan\"?</b> Purnama/Tilem di luar 2025\u20132028 dihitung astronomis (bisa \u00b11 hari) tanpa nama sasih. Pawukon tetap akurat untuk tahun berapa pun.</li><li><b>Notifikasi tidak muncul?</b> Notifikasi browser hanya aktif saat aplikasi terbuka, dan tidak didukung di semua HP (terutama iPhone). Pakai ekspor .ics.</li><li><b>Tombol Bagikan hanya mengunduh file?</b> Browser tidak mendukung berbagi file langsung. Kirim file hasil unduhan secara manual lewat WhatsApp/Drive.</li></ul></div></details><details class=\"gd\"><summary>13. Batasan &amp; cara hitung</summary><div class=\"gb\"><ul><li><b>Pawukon</b> (wuku, wewaran, urip, rerainan wuku) dihitung algoritmis dengan siklus 210 hari \u2014 berlaku untuk tahun berapa pun.</li><li><b>Purnama/Tilem &amp; sasih</b> akurat untuk 2025\u20132028. Di luar rentang itu: perkiraan astronomis \u00b11 hari tanpa nama sasih.</li><li><b>Siwaratri</b> = sehari sebelum Tilem Kepitu; <b>Nyepi</b> = sehari setelah Tilem Kesanga. Melasti tidak dihitung (jadwal desa adat berbeda).</li><li><b>Penanggal/pangelong</b> dihitung mundur dari Purnama/Tilem berikutnya (memperhitungkan ngunaratri).</li><li><b>Ingkel</b> dihitung dari wuku (siklus 6), <b>jejepan</b> dari sadwara, <b>lintang</b> dari pertemuan saptawara\u2013pancawara (35 lintang).</li><li><b>Pancasuda</b> memakai tabel 35 kombinasi saptawara\u2013pancawara, diuji terhadap 25 tanggal.</li><li><b>Ala ayuning dewasa:</b> 104 dewasa utama dari \u00b1200 di Wariga.</li><li>Belum memuat: seluruh dewasa, jadwal Melasti, ala ayuning berbasis otonan pribadi, dan libur nasional non-Hindu.</li><li>Semua hasil adalah <b>acuan umum</b>. Untuk dewasa ayu upacara besar dan bayuh oton, tetap konsultasikan ke sulinggih/pemangku.</li></ul></div></details><details class=\"gd\"><summary>14. Sumber &amp; referensi</summary><div class=\"gb\"><p><b>Data kalender</b></p><ul><li><b>kalenderbali.org</b> \u2014 I Wayan Nuarsa, Universitas Udayana: tanggal Purnama/Tilem dan nama sasih 2025\u20132028, syarat ala ayuning dewasa, karakter kelahiran (watak wewaran, wuku, pancasuda).</li><li><b>Pembanding:</b> kalenderbali.web.id dan kalenderbali.info \u2014 cek silang tanggal purnama/tilem dan rerainan.</li></ul><p><b>Lontar &amp; kajian watak oton</b></p><ul><li><b>Lontar Wrhaspati Kalpa</b> \u2014 tenung berdasarkan oton (saptawara &amp; pancawara): dewa penguasa, tenung penyakit, caru penebusan. Transkripsi daring: ibgwiyana.wordpress.com (2021).</li><li><b>Lontar Tenung Pawetuan</b> \u2014 tenung kelahiran per saptawara (ciri, dewa pelindung, pohon). Naskah koleksi I Wayan Wandra, Gianyar; katalog DREAMSEA/HMML DS 0125 00058.</li><li><b>Palelintangan</b> \u2014 35 lintang dan wataknya. All Skies Encyclopaedia (Azkarrula &amp; Hoffmann); Tim Kajian Palelintangan, Museum Bali (2021); Maa\u00df (1929).</li><li><b>Lontar Tenung Wetu ning Wang tekaning Lara</b> \u2014 tenung kelahiran dan datangnya penyakit. ANU Digital Collections (hanya untuk riset; isinya tidak diambil).</li><li><b>Lontar Sang Hyang Aji Nyug</b> dan <b>Lontar Wariga Catur Winasa Sari</b> \u2014 dirujuk dalam kajian akademik tentang pemayuh oton dan praktik wariga di desa adat (jurnal Cetta; Dharmasmrti, UNHI).</li></ul><p><b>Atribusi &amp; hak cipta</b></p><ul><li>Aplikasi ini <b>independen</b> dan tidak berafiliasi dengan kalenderbali.org, kalenderbali.web.id, kalenderbali.info, atau penerbit kalender Bali cetak.</li><li>Yang diambil dari sumber hanya <b>data dan sistem</b> kalender (tanggal purnama/tilem, nama sasih, nama lintang, syarat dewasa berupa kombinasi wewaran\u2013wuku\u2013penanggal). Data dan sistem tidak dilindungi hak cipta menurut UU 28/2014 Pasal 41 huruf b.</li><li>Deskripsi dewasa, watak kelahiran, dan watak lintang <b>ditulis ulang</b> secara ringkas dengan kata-kata sendiri, tidak disalin.</li><li>Pengetahuan Wariga dan lontar adalah ekspresi budaya tradisional Bali. Hormati maknanya dan tetap rujuk sulinggih/pemangku.</li><li>Kode, desain, ikon, siluet candi bentar, template persiapan, dan panduan dibuat sendiri untuk aplikasi ini.</li></ul><p><b>Lisensi</b></p><ul><li>Kalender Bali Patra Desa \u00a9 2026 Perkumpulan Patra Desa, dilisensikan dengan <b>CC BY-NC 4.0</b> (Creative Commons Atribusi\u2013NonKomersial 4.0 Internasional): https://creativecommons.org/licenses/by-nc/4.0/</li><li><b>Boleh:</b> memakai, menyalin, membagikan, dan memodifikasi untuk keperluan pribadi, keluarga, komunitas, dan pendidikan yang <b>bukan komersial</b>.</li><li><b>Syarat:</b> cantumkan atribusi \"Kalender Bali Patra Desa \u2014 Perkumpulan Patra Desa\" beserta tautan lisensi, dan sebutkan bila ada perubahan.</li><li><b>Tidak boleh:</b> menjual, menyewakan, atau memakai aplikasi/turunannya untuk keuntungan komersial tanpa izin tertulis Patra Desa.</li><li>Lisensi ini hanya mencakup karya Patra Desa (kode, desain, teks). Data kalender dan pengetahuan lontar tetap mengikuti sumber dan tradisinya.</li></ul><p><b>Pengembang</b></p><ul><li>Dikembangkan dan dibagikan gratis oleh <b>Perkumpulan Patra Desa</b> \u2014 https://patradesa.id</li><li>Kode sumber &amp; instalasi: https://github.com/patradesa/kalender-bali-patradesa</li></ul></div></details>";
+function vPanduan(){
+  return heroHtml({sm:1,title:'Panduan',hi:'Cara pakai, pengaturan, ekspor & impor',round:'back'})
+  +`<input class="gsearch" id="gq" placeholder="Cari di panduan… (mis. backup, otonan, .ics)" oninput="filterGuide(this.value)">`
+  +`<div id="guide">${PANDUAN_HTML}</div><div class="dim" style="margin:8px 6px">Panduan ini juga tersedia sebagai file PANDUAN.md di paket aplikasi.</div>`;
+}
+function filterGuide(q){q=q.trim().toLowerCase();document.querySelectorAll('#guide .gd').forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q);d.style.display=hit?'':'none';if(q&&hit)d.open=true})}
+/* ---------- Dewasa, Hari Baik, Oton & Watak ---------- */
+function dewasaHtml(dn){
+  const ds=dewasa(dn),c=dayCtx(dn),ik=ingkel(dn),P=pawukon(dn);
+  const goodT=new Set(),badT=new Set();let umum=false;
+  ds.forEach(d=>{d.g.forEach(t=>goodT.add(t));d.b.forEach(t=>t==='umum'?umum=true:badT.add(t))});
+  const okT=[...goodT].filter(t=>!badT.has(t)&&!umum);
+  const row=d=>{const cls=d.b.length?(d.g.length?'mx':'bd'):'gd';return`<div class="dwr ${cls}"><i></i><div><b>${esc(d.n)}</b><span>${esc(d.d)}</span></div></div>`};
+  const good=ds.filter(d=>!d.b.length),bad=ds.filter(d=>d.b.length);
+  return`<div class="dwbox">
+  <div class="chiprow" style="margin-top:4px"><span class="pill pg">Ingkel ${ik}</span><span class="pill pg">Jejepan ${jejepan(dn)}</span><span class="pill pg">Pancasuda ${PS_TABLE[P.s][P.p]}</span><span class="pill pg">Lintang ${LINTANG[P.p][P.s]}</span></div>
+  <div class="dim" style="margin:2px 0 10px">Ingkel ${ik}: ${INGKEL_ARTI[ik]}.</div>
+  <details class="dwd" open><summary>Ala ayuning dewasa · ${ds.length}</summary>
+  ${umum?'<div class="dwsum bad">Ada dewasa yang <b>tidak baik untuk dewasa ayu</b> secara umum hari ini.</div>':''}
+  ${okT.length?`<div class="dwsum ok">Cenderung baik untuk: <b>${okT.map(t=>KEG[t]).join(' · ')}</b></div>`:''}
+  ${badT.size?`<div class="dwsum bad">Hindari: <b>${[...badT].map(t=>KEG[t]).join(' · ')}</b></div>`:''}
+  ${good.length?`<div class="dwh">Baik</div>${good.map(row).join('')}`:''}${bad.length?`<div class="dwh">Perlu dihindari / campuran</div>${bad.map(row).join('')}`:''}
+  ${!ds.length?'<div class="dim">Tidak ada dewasa tercatat dalam daftar acuan.</div>':''}
+  ${c.approx?'<div class="dwsum bad">Di luar 2025–2028: dewasa berbasis penanggal/purnama/tilem bersifat perkiraan.</div>':''}
+  <div class="dim" style="margin-top:8px">Acuan umum dari ${DW.length} dewasa utama. Untuk upacara besar, konsultasikan dewasa ayu ke sulinggih/pemangku.</div></details></div>`;
+}
+let HB={tag:'nikah',range:90,alt:false};
+function vHariBaik(){
+  const t=todayDn(),res=[];
+  const alt=[];for(let x=t;x<=t+HB.range;x++){const r=nilaiKegiatan(x,HB.tag);if(r.ok)res.push({dn:x,g:r.g});else if(r.g.length>=1&&r.b.length<=1)alt.push({dn:x,g:r.g,b:r.b})}
+  const altList=alt.map(r=>{const P=pawukon(r.dn);return`<div class="tile"><div class="ic c2">${svg('flower')}</div><div class="bd"><div class="tt">${HARI[dow(r.dn)]}, ${fmtS(r.dn)}</div><div class="mt"><span class="pill p1">${r.g.length} baik</span><span class="pill p3">${r.b.length} hindari</span><span class="dim">${P.sapta} ${P.panca} ${P.wuku}</span></div><div class="mt dim">Baik: ${r.g.map(d=>esc(d.n)).join(', ')}</div><div class="mt" style="color:#B04A35">Bertentangan: ${r.b.map(d=>esc(d.n)).join(', ')}</div></div><button class="circ" data-act="plan" data-t="${esc(KEG[HB.tag])}" data-dn="${r.dn}" aria-label="Buat rencana">${svg('plus')}</button></div>`}).join('');
+  const list=res.map(r=>{const P=pawukon(r.dn),L=lunarInfo(r.dn);return`<div class="tile"><div class="ic c1">${svg('flower')}</div><div class="bd"><div class="tt">${HARI[dow(r.dn)]}, ${fmtS(r.dn)}</div>
+    <div class="mt"><span class="pill p1">${r.g.length} dewasa baik</span><span>${relD(r.dn-t)}</span><span class="dim">${P.sapta} ${P.panca} ${P.wuku}</span></div>
+    <div class="mt dim">${r.g.map(d=>esc(d.n)).join(' · ')} · Ingkel ${ingkel(r.dn)}${L&&L.label?' · '+L.label:''}</div></div>
+    <button class="circ" data-act="plan" data-t="${esc(KEG[HB.tag])}" data-dn="${r.dn}" aria-label="Buat rencana">${svg('plus')}</button></div>`}).join('');
+  return heroHtml({sm:1,title:'Cari Hari Baik',hi:'Ala ayuning dewasa · acuan umum',meta:`${res.length} hari disarankan dalam ${HB.range} hari ke depan`,round:'back'})
+  +`<div class="sec">Kegiatan</div><div class="chips wrapc">${Object.entries(KEG).map(([k,v])=>`<button class="chip ${HB.tag===k?'on':''}" data-act="hbTag" data-k="${k}">${v}</button>`).join('')}</div>
+  <div class="chips">${[30,90,180,365].map(n=>`<button class="chip ${HB.range===n?'on':''}" data-act="hbRange" data-n="${n}">${n} hari</button>`).join('')}<button class="chip ${HB.alt?'on':''}" data-act="hbAlt">Alternatif · ${alt.length}</button></div>
+  <div class="card dim" style="font-size:13px">Ditampilkan: hari dengan ≥1 dewasa <b>baik</b> untuk kegiatan ini dan <b>tanpa</b> dewasa yang perlu dihindari. Cek juga ingkel dan ketetapan desa adat. Tekan + untuk membuat rencana persiapan.</div>
+  <div class="sec">Hari disarankan · ${res.length}</div>${list||'<div class="card dim">Tidak ada hari yang memenuhi syarat penuh. Coba perpanjang rentang waktu atau buka <b>Alternatif</b>.</div>'}${HB.alt?`<div class="sec">Alternatif · ${alt.length}</div><div class="dim" style="margin:-4px 6px 8px">Ada dewasa baik, tetapi juga satu dewasa yang bertentangan. Pertimbangkan bersama sulinggih/pemangku.</div>${altList||'<div class="card dim">Tidak ada.</div>'}`:''}`;
+}
+let WT={birth:''};
+function vWatak(){
+  const evs=S.events.filter(e=>e.jenis==='otonan'&&e.birth);
+  let res='';
+  if(WT.birth){const b=fromIso(WT.birth),o=otonInfo(b),t=todayDn();
+    const nx=[];for(let x=t+mod(o.P.d-pawD(t),210),k=0;k<3;k++,x+=210)nx.push(x);
+    res=`<div class="sec">Oton</div><div class="card"><div class="dhead"><div class="dbig" style="background:var(--cor)">${ymd(b)[2]}</div><div><div class="dname">Lahir ${fmtD(b)}</div><div class="dwuku">${o.P.sapta} ${o.P.panca} ${o.P.wuku}</div></div></div>
+    <div class="chiprow"><span class="pill pt">Urip ${o.P.urip}</span><span class="pill pg">Pancasuda ${o.ps}</span><span class="pill pg">Ingkel ${o.ingkel}</span><span class="pill pg">Jejepan ${o.jejepan}</span><span class="pill pg">Triwara ${o.P.tri}</span><span class="pill pg">Lintang ${o.lt}</span></div>
+    ${o.sapuhLeger?'<div class="dwsum bad">Lahir pada <b>Tumpek Wayang</b>. Menurut tradisi dilakukan upacara <b>Bayuh Oton Sapuh Leger</b> — konsultasikan ke sulinggih.</div>':o.wayang?'<div class="dwsum">Lahir pada wuku Wayang. Sebagian tradisi menganjurkan bayuh oton; tanyakan ke sulinggih apakah diperlukan.</div>':''}
+    <h3>Otonan berikutnya</h3>${nx.map((x,i)=>`<div class="row" style="margin:4px 0"><span class="sp">${fmtD(x)} <span class="dim">· ${relD(x-t)}</span></span><span class="pill pp">ke-${Math.round((x-b)/210)}</span></div>`).join('')}</div>
+    <div class="sec">Watak menurut Wariga</div>${o.watak.map(([k,v],i)=>`<div class="tile"><div class="ic ${['c3','c2','c1','cp','c2','c3'][i]}">${svg(['cal','flower','leaf','gate','full','moon'][i])}</div><div class="bd"><div class="tt">${esc(k)}</div><div class="tt wrap" style="font-weight:500;color:var(--mut)">${esc(v)}</div></div></div>`).join('')}
+    <div class="sec">Dewa penguasa kelahiran</div><div class="card">
+    <div class="row" style="margin:4px 0"><span class="sp dim">Dewa penguasa saptawara ${o.P.sapta}</span><b>${o.dewaS}</b></div>
+    <div class="row" style="margin:4px 0"><span class="sp dim">Dewa penguasa pancawara ${o.P.panca}</span><b>${o.dewaP}</b></div>
+    <div class="dim" style="margin-top:8px">Tenung penyakit dan caru penebusan menurut oton sengaja tidak ditampilkan — untuk pemayuh/bayuh oton, mohon petunjuk sulinggih atau balian.</div></div>
+    <div class="card dim" style="font-size:13px">Gambaran watak bersifat tradisional, sebagai bahan refleksi — bukan penilaian pasti atas seseorang. Watak terbentuk juga oleh pendidikan, lingkungan, dan pilihan hidup.</div>`}
+  return heroHtml({sm:1,title:'Oton & Watak',hi:'Weton Bali menurut hari lahir',meta:'Saptawara, pancawara, wuku, pancasuda, lintang, ingkel, dewa penguasa, otonan berikutnya',round:'back'})
+  +`<div class="card"><label style="margin-top:0">Tanggal lahir</label><input type="date" id="wt_b" value="${esc(WT.birth)}" data-chg="wtBirth">
+  ${evs.length?`<div class="dim" style="margin:10px 0 6px">Atau pilih dari otonan keluarga:</div><div class="chips wrapc" style="margin:0">${evs.map(e=>`<button class="chip ${WT.birth===e.birth?'on':''}" data-act="wtPick" data-b="${e.birth}">${esc(e.sub||e.title)}</button>`).join('')}</div>`:''}</div>`+res;
+}
+
+/* ---------- Persiapan ---------- */
+function vPersiapan(){
+  const t=todayDn();
+  const active=S.plans.filter(p=>p.dn>=t-3).sort((a,b)=>a.dn-b.dn),past=S.plans.filter(p=>p.dn<t-3).sort((a,b)=>b.dn-a.dn);
+  const keys=new Set(S.plans.map(p=>p.key));
+  const cand=itemsBetween(t,t+60,{minLevel:2}).filter(i=>(i.level===3||i.kind==='pribadi')&&!keys.has(i.title+'|'+i.dn)).slice(0,10);
+  const lateAll=active.reduce((s,p)=>s+p.tasks.filter(x=>!x.done&&p.dn+x.off<t).length,0);
+  const card=p=>{const pr=planProg(p),est=planEst(p),re=planTx(p),late=p.tasks.filter(x=>!x.done&&p.dn+x.off<t).length,n=p.dn-t;
+    return`<div class="tile" data-act="openPlan" data-id="${p.id}" style="cursor:pointer"><div class="ic ${late?'c3':'c2'}">${svg(late?'alert':'prep')}</div><div class="bd"><div class="tt">${esc(p.title)}</div>
+    <div class="mt">${late?`<span class="pill p3">${late} terlambat</span>`:`<span class="pill p1">${pr}% siap</span>`}<span class="${n>=0&&n<=3?'hot':''}">${fmtS(p.dn)} · ${relD(n)}</span></div>
+    <div class="prog"><i style="width:${pr}%"></i></div><div class="mt dim">Anggaran ${rp(est)} · realisasi ${rp(re)}</div></div></div>`};
+  return heroHtml({sm:1,title:'Persiapan Upacara',meta:`${active.length} rencana aktif · ${lateAll} tugas terlambat`,cta:'Rencana bebas',act:'customPlan'})
+  +`<div class="sec">Rencana aktif · ${active.length}</div>`+(active.map(card).join('')||'<div class="card dim">Belum ada. Buat dari daftar di bawah, Agenda, atau Kalender.</div>')
+  +`<div class="sec">Perlu disiapkan · 60 hari</div>`+(cand.map(i=>itemTile(i,t)).join('')||'<div class="card dim">Semua sudah punya rencana.</div>')
+  +(past.length?`<div class="sec">Arsip</div>`+past.slice(0,15).map(card).join(''):'');
+}
+function openPlan(id){
+  const p=S.plans.find(x=>x.id===id);if(!p)return;const t=todayDn();
+  const tasks=[...p.tasks].sort((a,b)=>a.off-b.off).map(x=>{const due=p.dn+x.off;const late=!x.done&&due<t;
+    return`<div class="task ${x.done?'done':''} ${late?'late':''}"><input type="checkbox" ${x.done?'checked':''} data-chg="task" data-p="${p.id}" data-id="${x.id}"><span class="sp"><span>${esc(x.t)}</span><br><span class="muted dt">${x.off===0?'H':x.off<0?'H'+x.off:'H+'+x.off} · ${fmtS(due)}</span></span><button class="btn s d" data-act="delTask" data-p="${p.id}" data-id="${x.id}">×</button></div>`}).join('');
+  const txs=S.tx.filter(x=>x.planId===p.id);
+  openModal(`<h2>${esc(p.title)}</h2><div class="muted">${fmtD(p.dn)} · ${relD(p.dn-t)} · template ${TPL[p.tpl]?.n||'-'}</div>
+  <h3>Tugas persiapan (${planProg(p)}%)</h3>${tasks}
+  <div class="row" style="margin-top:6px"><input id="nt_t" placeholder="Tugas baru" style="flex:2"><input id="nt_o" type="number" value="-1" style="flex:.6" title="H- (negatif = sebelum)"><button class="btn s" data-act="addTask" data-p="${p.id}">Tambah</button></div>
+  <h3>Anggaran</h3><table class="tb"><tr><th>Pos</th><th class="r">Rencana (Rp)</th><th></th></tr>
+  ${p.budget.map(b=>`<tr><td>${esc(b.item)}</td><td class="r"><input type="number" min="0" step="1000" value="${b.est||''}" data-chg="est" data-p="${p.id}" data-id="${b.id}" style="text-align:right"></td><td><button class="btn s d" data-act="delBud" data-p="${p.id}" data-id="${b.id}">×</button></td></tr>`).join('')}
+  <tr><th>Total</th><th class="r" id="estTot">${rp(planEst(p))}</th><th></th></tr></table>
+  <div class="row" style="margin-top:6px"><input id="nb_i" placeholder="Pos anggaran baru" style="flex:2"><button class="btn s" data-act="addBud" data-p="${p.id}">Tambah pos</button></div>
+  <h3>Realisasi: ${rp(planTx(p))} ${planEst(p)?`(${Math.round(100*planTx(p)/planEst(p))}% dari rencana)`:''}</h3>
+  ${txs.length?`<table class="tb">${txs.map(x=>`<tr><td>${fmtS(x.dn)}</td><td>${esc(x.cat)}${x.note?' · '+esc(x.note):''}</td><td class="r">${x.type==='out'?'-':'+'}${rp(x.amt)}</td></tr>`).join('')}</table>`:'<div class="muted">Belum ada transaksi.</div>'}
+  <button class="btn s g" style="margin-top:6px" data-act="newTx" data-plan="${p.id}">+ Catat pengeluaran</button>
+  <label>Catatan</label><textarea rows="2" data-chg="pnote" data-p="${p.id}">${esc(p.note)}</textarea>
+  <div class="muted" style="margin-top:6px">Template bersifat umum — sesuaikan dengan desa, kala, patra dan tradisi keluarga.</div>
+  <div class="row" style="margin-top:12px"><button class="btn d" data-act="delPlan" data-id="${p.id}">Hapus rencana</button><span class="sp"></span><button class="btn p" data-act="close">Selesai</button></div>`);
+}
+
+/* ---------- Dana ---------- */
+const CAT_OUT=['Banten & canang','Bahan upacara','Konsumsi','Punia & iuran','Pakaian adat','Transport','Lainnya'];
+const CAT_IN=['Setoran tabungan upacara','Pendapatan','Bantuan keluarga','Lainnya'];
+function vDana(){
+  const t=todayDn(),[y,m]=V.txMonth.split('-').map(Number);
+  const a=dnOf(y,m,1),b=dnOf(m===12?y+1:y,m===12?1:m+1,1)-1;
+  const saldo=S.tx.reduce((s,x)=>s+(x.type==='in'?1:-1)*(+x.amt||0),0);
+  const mon=S.tx.filter(x=>x.dn>=a&&x.dn<=b);
+  const outM=mon.filter(x=>x.type==='out').reduce((s,x)=>s+(+x.amt||0),0),inM=mon.filter(x=>x.type==='in').reduce((s,x)=>s+(+x.amt||0),0);
+  const up=S.plans.filter(p=>p.dn>=t&&p.dn<=t+120).sort((p,q)=>p.dn-q.dn);
+  let cum=0,weekly=0;const rows=up.map(p=>{const rem=Math.max(0,planEst(p)-planTx(p));cum+=rem;const wk=Math.max(1,(p.dn-t)/7);const need=Math.max(0,cum-Math.max(0,saldo))/wk;weekly=Math.max(weekly,need);return{p,rem,cum}});
+  const byCat={};mon.filter(x=>x.type==='out').forEach(x=>byCat[x.cat]=(byCat[x.cat]||0)+(+x.amt||0));
+  const mx=Math.max(1,...Object.values(byCat));
+  return heroHtml({sm:1,title:rp(saldo),hi:'Saldo dana upacara',meta:`Keluar ${BULAN[m-1]} ${rp(outM)} · sisa kebutuhan 120 hari ${rp(cum)}`,cta:'Catat transaksi',act:'newTx',round:'back'})+`<div class="sec">Ringkasan</div><div class="card"><div class="kpi"><div><small>Saldo dana</small><b style="color:${saldo<0?'var(--red)':'var(--grn)'}">${rp(saldo)}</b></div><div><small>Masuk ${BULAN[m-1]}</small><b>${rp(inM)}</b></div><div><small>Keluar ${BULAN[m-1]}</small><b>${rp(outM)}</b></div><div><small>Sisa kebutuhan 120 hari</small><b>${rp(cum)}</b></div></div>
+  <div class="preview" style="margin-top:8px">${cum===0?'Belum ada anggaran untuk rencana 120 hari ke depan. Isi pos anggaran di tab Persiapan.':weekly>0?`Agar semua rencana terdanai tepat waktu, sisihkan minimal <b>${rp(Math.ceil(weekly/1000)*1000)}/minggu</b>.`:'Saldo sudah cukup menutup kebutuhan 120 hari ke depan.'}</div>
+  <div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn s" data-act="csv">Ekspor CSV</button></div></div>
+  ${rows.length?`<div class="card"><h2>Kebutuhan per rencana</h2><table class="tb"><tr><th>Acara</th><th class="r">Sisa</th><th class="r">Kumulatif</th></tr>${rows.map(r=>`<tr data-act="openPlan" data-id="${r.p.id}" style="cursor:pointer"><td>${esc(r.p.title)}<br><span class="muted">${fmtS(r.p.dn)} · ${relD(r.p.dn-t)}</span></td><td class="r">${rp(r.rem)}</td><td class="r" style="color:${r.cum>saldo?'var(--red)':'inherit'}">${rp(r.cum)}</td></tr>`).join('')}</table></div>`:''}
+  <div class="card"><div class="row"><h2 class="sp" style="margin:0">Transaksi</h2><input type="month" value="${V.txMonth}" data-chg="txMonth" style="width:auto"></div>
+  ${Object.keys(byCat).length?`<h3>Pengeluaran per kategori</h3>${Object.entries(byCat).sort((p,q)=>q[1]-p[1]).map(([k,v],ix)=>`<div class="bar"><span class="lbl">${esc(k)}</span><span class="tr"><i style="width:${100*v/mx}%;background:${['#299D8F','#8AB07C','#E7C66B','#F3A361','#E66D50'][ix%5]}"></i></span><span>${rp(v)}</span></div>`).join('')}`:''}
+  <table class="tb" style="margin-top:8px">${mon.sort((p,q)=>q.dn-p.dn).map(x=>{const pl=S.plans.find(p=>p.id===x.planId);return`<tr data-act="editTx" data-id="${x.id}" style="cursor:pointer"><td>${fmtS(x.dn)}</td><td>${esc(x.cat)}${pl?`<br><span class="muted">${esc(pl.title)}</span>`:''}${x.note?`<br><span class="muted">${esc(x.note)}</span>`:''}</td><td class="r" style="color:${x.type==='in'?'var(--grn)':'var(--red)'}">${x.type==='in'?'+':'−'}${rp(x.amt)}</td></tr>`}).join('')||'<tr><td class="muted">Belum ada transaksi bulan ini.</td></tr>'}</table></div>`;
+}
+function txForm(tx,opt={}){
+  const x=tx||{type:'out',dn:opt.dn??todayDn(),cat:CAT_OUT[0],amt:'',note:'',planId:opt.plan||''};
+  const t=todayDn(),plans=S.plans.filter(p=>p.dn>=t-60||p.id===x.planId).sort((a,b)=>a.dn-b.dn);
+  openModal(`<h2>${tx?'Ubah':'Catat'} transaksi</h2>
+  <div class="seg"><button id="ty_out" class="${x.type==='out'?'on':''}" onclick="txType('out')">Pengeluaran</button><button id="ty_in" class="${x.type==='in'?'on':''}" onclick="txType('in')">Pemasukan</button></div><input type="hidden" id="x_type" value="${x.type}">
+  <label>Tanggal</label><input type="date" id="x_dt" value="${iso(x.dn)}">
+  <label>Jumlah (Rp)</label><input type="number" id="x_amt" min="0" step="500" value="${x.amt}" inputmode="numeric">
+  <label>Kategori</label><select id="x_cat"></select>
+  <label>Untuk rencana (opsional)</label><select id="x_plan"><option value="">—</option>${plans.map(p=>`<option value="${p.id}" ${p.id===x.planId?'selected':''}>${esc(p.title)} · ${fmtS(p.dn)}</option>`).join('')}</select>
+  <label>Catatan</label><input id="x_note" value="${esc(x.note)}">
+  <div class="row" style="margin-top:12px">${tx?`<button class="btn d" data-act="delTx" data-id="${tx.id}">Hapus</button>`:''}<span class="sp"></span><button class="btn" data-act="${opt.back?'backPlan':'close'}" data-id="${opt.back||''}">Batal</button><button class="btn p" data-act="saveTx" data-id="${tx?tx.id:''}" data-back="${opt.back||''}">Simpan</button></div>`);
+  txType(x.type,x.cat);
+}
+function txType(t,cat){document.getElementById('x_type').value=t;document.getElementById('ty_out').classList.toggle('on',t==='out');document.getElementById('ty_in').classList.toggle('on',t==='in');
+  const c=t==='out'?CAT_OUT:CAT_IN;document.getElementById('x_cat').innerHTML=c.map(k=>`<option ${k===cat?'selected':''}>${k}</option>`).join('')}
+
+/* ---------- Lainnya: rencana kerja, ekspor, backup ---------- */
+function vLainnya(){
+  const t=todayDn(),mon=t-mod(dow(t)-1,7);let wk='';
+  for(let w=0;w<12;w++){const a=mon+7*w,b=a+6,its=itemsBetween(a,b,{rutin:true});
+    let sc=0;its.forEach(i=>sc+=i.kind==='pribadi'?3:i.level===3?3:i.level===2?1:0.5);
+    S.plans.forEach(p=>p.tasks.forEach(x=>{const d=p.dn+x.off;if(!x.done&&d>=a&&d<=b)sc+=0.5}));
+    const lv=sc>=7?'Padat':sc>=3.5?'Sedang':'Ringan';
+    const key=its.filter(i=>i.level>=2||i.kind==='pribadi');
+    wk+=`<div class="week ${lv}"><div class="row"><b class="sp">${fmtS(a)} – ${fmtS(b)}</b><span class="tag ${lv==='Padat'?'t3':lv==='Sedang'?'t2':''}">${lv} adat</span></div><div class="muted">${key.map(i=>`${HARI[dow(i.dn)].slice(0,3)} ${ymd(i.dn)[2]}: ${esc(i.title)}`).join(' · ')||'Tidak ada rerainan besar'}</div></div>`}
+  const perm=('Notification' in window)?Notification.permission:'tidak didukung';
+  const saldo=S.tx.reduce((s,x)=>s+(x.type==='in'?1:-1)*(+x.amt||0),0);
+  return heroHtml({sm:1,title:'Lainnya',meta:'Dana upacara, rencana kerja, pengingat HP, instal & backup.'})+`<div class="sec">Menu</div>
+  <div class="tile" data-act="goDana" style="cursor:pointer"><div class="ic cp">${svg('wallet')}</div><div class="bd"><div class="tt">Dana Upacara</div><div class="mt">Saldo <b style="color:${saldo<0?'var(--cor)':'var(--teal)'}">${rp(saldo)}</b> · ${S.tx.length} transaksi</div></div><span class="circ">›</span></div>
+  <div class="tile" data-act="goHB" style="cursor:pointer"><div class="ic c1">${svg('flower')}</div><div class="bd"><div class="tt">Cari hari baik</div><div class="mt">Ala ayuning dewasa untuk menikah, membangun, usaha, upacara</div></div><span class="circ">›</span></div>
+  <div class="tile" data-act="goWatak" style="cursor:pointer"><div class="ic c3">${svg('fam')}</div><div class="bd"><div class="tt">Oton & Watak</div><div class="mt">Weton Bali, pancasuda, ingkel, watak kelahiran</div></div><span class="circ">›</span></div>
+  <div class="tile" data-act="goPanduan" style="cursor:pointer"><div class="ic c2">${svg('prep')}</div><div class="bd"><div class="tt">Panduan penggunaan</div><div class="mt">Cara pakai, pengaturan, ekspor & impor</div></div><span class="circ">›</span></div>
+  <div class="sec">Aplikasi</div><div class="card"><h2>Pasang sebagai aplikasi</h2><div class="dim">${matchMedia('(display-mode: standalone)').matches?'Aplikasi sudah terpasang dan berjalan mode aplikasi.':location.protocol.startsWith('http')?'Tekan tombol di bawah, atau menu browser ⋮ → <b>Instal aplikasi / Tambahkan ke Layar Utama</b>.':'Instalasi PWA perlu dibuka dari alamat https (mis. Cloudflare Pages). Dari file lokal, aplikasi tetap bisa dipakai offline tanpa diinstal.'}</div>${installEvt?'<div class="row" style="margin-top:10px"><button class="btn p" data-act="install">Instal Kalender Bali</button></div>':''}</div><div class="sec">Rencana waktu kerja</div><div class="card"><h2>12 minggu ke depan</h2><div class="muted">Beban adat per minggu (Senin–Minggu): hari raya & acara keluarga = berat, rerainan = sedang, rutin = ringan. Hindari tenggat kerja, perjalanan dinas, dan rapat penting di minggu <b>Padat</b>; ajukan cuti lebih awal.</div>${wk}</div>
+  <div class="card"><h2>Pengingat di HP</h2><div class="muted">File HTML tidak bisa membunyikan alarm saat tertutup. Cara paling andal: ekspor ke kalender HP (.ics) — alarm H-n ikut terpasang.</div>
+  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ics_adat" style="width:auto" checked> Sertakan hari raya & rerainan</label>
+  <div class="row" style="margin-top:6px"><button class="btn p" data-act="ics">Ekspor .ics (12 bulan)</button><button class="btn" data-act="notif">Notifikasi browser: ${perm}</button></div>
+  <label>Pengingat default (H-berapa)</label><div class="row"><input id="def_rem" value="${S.settings.remind.join(', ')}" style="flex:1"><button class="btn s" data-act="saveDef">Simpan</button></div></div>
+  <div class="sec">Data & sinkron keluarga</div><div class="card"><h2>Berbagi & gabung data</h2>
+  <div class="dim">Data tersimpan di perangkat ini${storageOK?'':' — <b style="color:var(--cor)">penyimpanan browser tidak tersedia, backup manual wajib</b>'}. Untuk sinkron antar-HP keluarga: <b>Bagikan</b> dari HP A → di HP B pilih <b>Gabungkan</b>. Item terbaru dipakai, item yang dihapus ikut terhapus, tidak ada yang tertimpa total.</div>
+  <label>Nama perangkat ini</label><div class="row"><input id="devname" value="${esc(S.meta.device)}" placeholder="mis. HP Gus / HP Istri" style="flex:1"><button class="btn s" data-act="saveDev">Simpan</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn p" data-act="share">${svg('fam')}Bagikan data</button><label class="btn t" style="margin:0;font-size:14px">${svg('plus')}Gabungkan data<input type="file" accept=".json,application/json" id="mergeFile" style="display:none"></label></div>
+  <div class="dim" style="margin-top:10px">${S.meta.lastMerge?`Terakhir digabung: ${esc(S.meta.lastMerge.from)} · ${new Date(S.meta.lastMerge.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}`:'Belum pernah menggabungkan data.'}</div>
+  <h3>Backup penuh</h3><div class="row"><button class="btn g" data-act="backup">Unduh backup (.json)</button><label class="btn d" style="margin:0;font-size:14px">Ganti semua…<input type="file" accept=".json,application/json" id="restore" style="display:none"></label></div>
+  <div class="dim" style="margin-top:6px">"Ganti semua" menimpa seluruh data perangkat ini — pakai hanya untuk pindah HP. ${S.events.length} acara · ${S.plans.length} rencana · ${S.tx.length} transaksi.</div></div>
+  <div class="card pd"><div class="row"><div class="ic cp" style="width:44px;height:44px;flex:0 0 44px">${svg('gate')}</div><div class="sp"><b>Dipersembahkan oleh Patra Desa</b><div class="dim">Perkumpulan Patra Desa mendampingi desa dalam tata kelola, keterbukaan informasi, dan pembelajaran desa. Aplikasi ini gratis untuk keluarga Bali.</div></div></div><div class="row" style="margin-top:10px"><a class="btn t s" href="https://patradesa.id" target="_blank" rel="noopener">Kunjungi patradesa.id</a><button class="btn s" data-act="shareApp">Bagikan aplikasi</button></div></div>
+  <div class="card"><h2>Tentang perhitungan</h2><div class="muted">Cara hitung, batasan, serta sumber & referensi lengkap ada di <b>Panduan</b> (bagian 13–14).</div><div class="row" style="margin-top:10px"><button class="btn s" data-act="goPanduan">Buka Panduan</button></div</div></div>`;
+}
+function icsExport(){
+  const t=todayDn(),inc=document.getElementById('ics_adat').checked;
+  const its=itemsBetween(t,t+365,{minLevel:inc?2:9});
+  const st=dn=>iso(dn).replace(/-/g,'');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//KalenderBaliKeluarga//ID','CALSCALE:GREGORIAN'];
+  const ev=(uidv,dn,sum,desc,rem)=>{L.push('BEGIN:VEVENT','UID:'+uidv+'@kalbali','DTSTAMP:'+st(t)+'T000000Z','DTSTART;VALUE=DATE:'+st(dn),'DTEND;VALUE=DATE:'+st(dn+1),'SUMMARY:'+sum.replace(/[,;]/g,' '),'DESCRIPTION:'+desc.replace(/[,;]/g,' '));
+    for(const n of rem){L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sum.replace(/[,;]/g,' '),n===0?'TRIGGER:PT7H':'TRIGGER:-P'+(n-1)+'DT16H','END:VALARM')}L.push('END:VEVENT')};
+  for(const i of its){const P=pawukon(i.dn);const rem=i.kind==='pribadi'?(i.ev.remind?.length?i.ev.remind:S.settings.remind):(i.level===3?[3,1]:[]);
+    ev((i.kind==='pribadi'?i.ev.id:'adat'+i.title.replace(/\W/g,''))+i.dn,i.dn,i.title,P.sapta+' '+P.panca+' '+P.wuku,rem)}
+  for(const p of S.plans)for(const x of p.tasks){const d=p.dn+x.off;if(!x.done&&d>=t)ev('task'+x.id,d,'Persiapan: '+x.t,p.title,[0])}
+  L.push('END:VCALENDAR');dl('kalender-bali-'+iso(t)+'.ics',L.join('\r\n'),'text/calendar');
+}
+function dl(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* =========================== MODAL & EVENTS =========================== */
+function openModal(h){const m=document.getElementById('modal');m.innerHTML='<div class="box">'+h+'</div>';m.style.display='block';m.scrollTop=0}
+function closeModal(){const m=document.getElementById('modal');m.style.display='none';m.innerHTML=''}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){V.view=b.dataset.view;render()}});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;
+  if(el.tagName==='A')e.preventDefault();
+  const P=()=>S.plans.find(p=>p.id===el.dataset.p);
+  switch(a){
+    case'sel':V.sel=+el.dataset.dn;{const[y,m]=ymd(V.sel);if(m!==V.m){V.y=y;V.m=m}}render();setTimeout(()=>document.querySelectorAll('.card')[document.querySelectorAll('.card').length-1].scrollIntoView({behavior:'smooth'}),50);break;
+    case'mon':V.m+=+el.dataset.d;if(V.m<1){V.m=12;V.y--}if(V.m>12){V.m=1;V.y++}render();break;
+    case'today':{const t=todayDn(),[y,m]=ymd(t);V.y=y;V.m=m;V.sel=t;render()}break;
+    case'plan':{const ev=S.events.find(x=>x.id===el.dataset.ev);const t=el.dataset.t;createPlan(t,+el.dataset.dn,guessTpl(t,ev),ev?ev.id:'')}break;
+    case'customPlan':openModal(`<h2>Rencana bebas</h2><label>Nama acara</label><input id="cp_t" placeholder="mis. Metatah Putu"><label>Tanggal</label><input type="date" id="cp_d" value="${iso(todayDn()+30)}"><label>Template</label><select id="cp_tpl">${Object.entries(TPL).map(([k,v])=>`<option value="${k}" ${k==='umum'?'selected':''}>${v.n}</option>`).join('')}</select><div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn" data-act="close">Batal</button><button class="btn p" data-act="saveCustom">Buat</button></div>`);break;
+    case'saveCustom':{const t=document.getElementById('cp_t').value.trim(),d=document.getElementById('cp_d').value;if(!t||!d){toast('Isi nama & tanggal');break}closeModal();createPlan(t,fromIso(d),document.getElementById('cp_tpl').value,'');render()}break;
+    case'openPlan':openPlan(id);break;
+    case'backPlan':openPlan(id);break;
+    case'close':closeModal();render();break;
+    case'newEv':evForm(null,el.dataset.dn!=null?+el.dataset.dn:null);break;
+    case'editEv':evForm(S.events.find(x=>x.id===id));break;
+    case'saveEv':saveEv(id);break;
+    case'delEv':if(confirm('Hapus acara ini?')){S.events=S.events.filter(x=>x.id!==id);save();closeModal();render()}break;
+    case'addTask':{const p=P(),tt=document.getElementById('nt_t').value.trim();if(!tt)break;p.tasks.push({id:uid(),off:+document.getElementById('nt_o').value||0,t:tt,done:false});save();openPlan(p.id)}break;
+    case'delTask':{const p=P();p.tasks=p.tasks.filter(x=>x.id!==id);save();openPlan(p.id)}break;
+    case'addBud':{const p=P(),it=document.getElementById('nb_i').value.trim();if(!it)break;p.budget.push({id:uid(),item:it,est:0});save();openPlan(p.id)}break;
+    case'delBud':{const p=P();p.budget=p.budget.filter(x=>x.id!==id);save();openPlan(p.id)}break;
+    case'delPlan':if(confirm('Hapus rencana ini? Transaksi tetap tersimpan.')){S.plans=S.plans.filter(x=>x.id!==id);save();closeModal();render()}break;
+    case'newTx':txForm(null,{dn:el.dataset.dn!=null?+el.dataset.dn:undefined,plan:el.dataset.plan,back:el.dataset.plan});break;
+    case'editTx':txForm(S.tx.find(x=>x.id===id));break;
+    case'saveTx':{const g=k=>document.getElementById(k).value;const amt=+g('x_amt');if(!(amt>0)){toast('Isi jumlah');break}
+      const o={id:id||uid(),type:g('x_type'),dn:fromIso(g('x_dt')),amt,cat:g('x_cat'),planId:g('x_plan'),note:g('x_note').trim()};
+      const i=S.tx.findIndex(x=>x.id===id);if(i>=0)S.tx[i]=o;else S.tx.push(o);save();toast('Transaksi tersimpan');
+      if(el.dataset.back)openPlan(el.dataset.back);else{closeModal();render()}}break;
+    case'delTx':if(confirm('Hapus transaksi?')){S.tx=S.tx.filter(x=>x.id!==id);save();closeModal();render()}break;
+    case'csv':{const rows=[['tanggal','jenis','kategori','jumlah','rencana','catatan']].concat([...S.tx].sort((a,b)=>a.dn-b.dn).map(x=>[iso(x.dn),x.type==='in'?'masuk':'keluar',x.cat,x.amt,(S.plans.find(p=>p.id===x.planId)||{}).title||'',x.note]));
+      dl('dana-upacara.csv',rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}break;
+    case'ics':icsExport();break;
+    case'goHB':V.view='haribaik';render();break;
+    case'hbTag':HB.tag=el.dataset.k;render();break;
+    case'hbAlt':HB.alt=!HB.alt;render();break;
+    case'hbRange':HB.range=+el.dataset.n;render();break;
+    case'goWatak':V.view='watak';render();break;
+    case'wtPick':e.stopPropagation();WT.birth=el.dataset.b;V.view='watak';render();break;
+    case'goPanduan':V.view='panduan';render();break;
+    case'goLain':V.view='lainnya';render();break;
+    case'goDana':V.view='dana';render();break;
+    case'agR':V.agRange=+el.dataset.n;render();break;
+    case'agRut':V.agRutin=!V.agRutin;render();break;
+    case'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})}break;
+    case'notif':if('Notification' in window)Notification.requestPermission().then(()=>{checkNotif();render()});break;
+    case'saveDef':{const v=document.getElementById('def_rem').value.split(/[,\s]+/).map(Number).filter(n=>!isNaN(n)&&n>=0&&n<=90);S.settings.remind=v.length?v:[7,3,1];save();toast('Tersimpan')}break;
+    case'backup':dl(exportName(),exportPayload(),'application/json');break;
+    case'share':shareBackup();break;
+    case'shareApp':{const d={title:'Kalender Bali Patra Desa',text:'Kalender Bali offline gratis: rerainan, otonan, odalan, dewasa ayu, persiapan upacara & dana keluarga.',url:'https://patradesa.github.io/kalender-bali-patradesa/'};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);toast('Tautan aplikasi disalin')}catch(x){prompt('Salin tautan:',d.url)}}}break;
+    case'saveDev':S.meta.device=document.getElementById('devname').value.trim().slice(0,40);save(true);toast('Nama perangkat disimpan');break;
+    case'doMerge':{const r=window.__pendingMerge;if(!r)break;S=Object.assign(BLANK(),r.data);S.meta=Object.assign({},S.meta,{lastMerge:{from:r.from,at:Date.now()}});initSnap();save(true);window.__pendingMerge=null;closeModal();toast('Data berhasil digabung');render()}break;
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target,c=el.dataset.chg;
+  if(el.id==='restore'&&el.files[0]){readJsonFile(el.files[0],d=>{if(confirm('Ganti SEMUA data perangkat ini dengan file ini? Data yang belum dibagikan akan hilang.')){const dev=S.meta.device;S=Object.assign(BLANK(),d);S.meta=Object.assign({},S.meta||{},{device:dev});S.deleted=S.deleted||{};initSnap();save(true);toast('Data dipulihkan');render()}});el.value='';return}
+  if(el.id==='mergeFile'&&el.files[0]){readJsonFile(el.files[0],d=>{
+    const keepMeta=S.meta,r=mergeData(S,d);r.data.meta=keepMeta;r.data.notified=S.notified;r.from=d._from||'file';window.__pendingMerge=r;
+    const st=r.st,ex=d._exportedAt?new Date(d._exportedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'-';
+    openModal(`<h2>Gabungkan data?</h2><div class="dim">Dari <b>${esc(r.from)}</b> · diekspor ${ex}</div>
+    <div class="kpi" style="margin-top:12px"><div><small>Item baru</small><b>${st.baru}</b></div><div><small>Diperbarui</small><b>${st.diperbarui}</b></div><div><small>Dihapus</small><b>${st.dihapus}</b></div><div><small>Tidak berubah</small><b>${st.tetap}</b></div></div>
+    <div class="preview">Hasil: ${r.data.events.length} acara · ${r.data.plans.length} rencana · ${r.data.tx.length} transaksi. Jika item sama diubah di dua HP, versi yang terakhir diubah yang dipakai.</div>
+    <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" data-act="close">Batal</button><button class="btn p" data-act="doMerge">Gabungkan</button></div>`)});el.value='';return}
+  if(!c)return;
+  if(c==='wtBirth'){WT.birth=el.value;render();return}
+  if(c==='agRange'){V.agRange=+el.value;render()}
+  if(c==='agRutin'){V.agRutin=el.checked;render()}
+  if(c==='txMonth'&&el.value){V.txMonth=el.value;render()}
+  const p=S.plans.find(x=>x.id===el.dataset.p);
+  if(c==='task'&&p){const t=p.tasks.find(x=>x.id===el.dataset.id);t.done=el.checked;save();openPlan(p.id)}
+  if(c==='est'&&p){p.budget.find(x=>x.id===el.dataset.id).est=+el.value||0;save();const tot=document.getElementById('estTot');if(tot)tot.textContent=rp(planEst(p))}
+  if(c==='pnote'&&p){p.note=el.value;save()}
+});
+
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(V.view==='lainnya')render()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();checkNotif();setInterval(()=>{checkNotif();header()},30*60*1000);
+</script>
+</body>
+</html>
